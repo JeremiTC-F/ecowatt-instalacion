@@ -1,0 +1,1985 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EcoWatt Instalación · Verifica tu instalación eléctrica</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+--fondo:#F7F5F0;
+--tarjeta:#FFFFFF;
+--texto:#1E2A32;
+--suave:#58646D;
+--linea:#E8E4DC;
+--principal:#1F6F64;
+--principal-claro:#E4F0EE;
+--acento:#E3A33B;
+--acento-claro:#FBF1DF;
+--motor:#5B6CB2;
+--electronico:#2A9D8F;
+--resistencia:#D9734E;
+--peligro:#C8553D;
+--sombra:0 1px 2px rgba(30,42,50,.04),0 6px 20px rgba(30,42,50,.06);
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--fondo);color:var(--texto);-webkit-font-smoothing:antialiased}
+button{font-family:inherit}
+input,select{font-family:inherit}
+.cabecera{position:sticky;top:0;z-index:20;background:rgba(247,245,240,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--linea)}
+.cabecera-in{max-width:1120px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:24px}
+.marca{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;letter-spacing:-.3px}
+.marca-logo{width:34px;height:34px;border-radius:10px;background:var(--principal);display:grid;place-items:center}
+.pestanas{display:flex;gap:4px;margin-left:auto;background:#EFECE5;padding:4px;border-radius:12px}
+.pestana{border:none;background:none;padding:9px 16px;border-radius:9px;font-size:14px;font-weight:600;color:var(--suave);cursor:pointer;display:flex;align-items:center;gap:7px;transition:background .2s,color .2s}
+.pestana.activa{background:var(--tarjeta);color:var(--texto);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.pago-mini{font-size:14px;color:var(--suave);white-space:nowrap}
+.pago-mini b{color:var(--principal);font-size:16px}
+main{max-width:1120px;margin:0 auto;padding:28px 20px 60px}
+.seccion{display:none;animation:aparecer .35s ease}
+.seccion.activa{display:block}
+@keyframes aparecer{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.titulo{font-size:26px;font-weight:700;letter-spacing:-.5px;margin:0 0 6px}
+.subtitulo{color:var(--suave);margin:0 0 24px;font-size:15px;line-height:1.5}
+.dos{display:grid;grid-template-columns:1.25fr 1fr;gap:24px;align-items:start}
+.tarjeta{background:var(--tarjeta);border-radius:20px;padding:22px;box-shadow:var(--sombra)}
+.tarjeta h3{margin:0 0 4px;font-size:17px;font-weight:700}
+.tarjeta .nota{color:var(--suave);font-size:13px;margin:0 0 16px;line-height:1.5}
+.buscador{display:flex;align-items:center;gap:10px;background:var(--fondo);border-radius:12px;padding:11px 14px;margin-bottom:14px}
+.buscador input{border:none;background:none;outline:none;font-size:15px;width:100%;color:var(--texto)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.chip{border:1px solid var(--linea);background:var(--tarjeta);padding:7px 14px;border-radius:999px;font-size:13px;font-weight:500;color:var(--suave);cursor:pointer;transition:all .2s}
+.chip.activa{background:var(--texto);border-color:var(--texto);color:#fff}
+.catalogo{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
+.item{border:1px solid transparent;background:var(--fondo);border-radius:14px;padding:16px 10px 14px;text-align:center;cursor:pointer;transition:all .2s}
+.item:hover{background:var(--tarjeta);border-color:var(--linea);transform:translateY(-2px);box-shadow:var(--sombra)}
+.item svg{width:30px;height:30px}
+.item .nom{font-size:13px;font-weight:600;margin-top:8px;line-height:1.3}
+.item .tip{font-size:12px;font-weight:600;color:var(--suave);margin-top:3px}
+.item.otro{border:1.5px dashed #CFC9BD;background:none}
+.item.otro svg{color:var(--suave)}
+.lista-cab{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:10px}
+.enlaces{display:flex;gap:6px}
+.enlace{border:none;background:none;color:var(--principal);font-weight:600;font-size:13px;cursor:pointer;padding:6px 8px;border-radius:8px}
+.enlace:hover{background:var(--principal-claro)}
+.enlace.gris{color:var(--suave)}
+.aparato{display:flex;align-items:center;gap:12px;padding:12px;border-radius:14px;cursor:pointer;transition:background .2s}
+.aparato:hover{background:var(--fondo)}
+.aparato+.aparato{border-top:1px solid var(--linea)}
+.ico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;flex-shrink:0}
+.ico svg{width:22px;height:22px}
+.aparato .info{flex:1;min-width:0}
+.aparato .nombre{font-weight:600;font-size:14px}
+.aparato .datos{font-size:12px;color:var(--suave);margin-top:2px}
+.aparato .costo{text-align:right;font-weight:700;font-size:14px;white-space:nowrap}
+.aparato .costo span{display:block;font-weight:500;font-size:11px;color:var(--suave)}
+.quitar{border:none;background:none;color:#B5AFA5;cursor:pointer;padding:6px;border-radius:8px;display:grid;place-items:center}
+.quitar:hover{background:#F6E5E0;color:var(--peligro)}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:middle}
+.tag i{width:6px;height:6px;border-radius:50%;display:inline-block}
+.vacio{text-align:center;padding:34px 16px;color:var(--suave);font-size:14px;line-height:1.6}
+.vacio svg{width:42px;height:42px;color:#CFC9BD;margin-bottom:8px}
+.boton{border:none;background:var(--principal);color:#fff;font-weight:600;font-size:14px;padding:12px 18px;border-radius:12px;cursor:pointer;transition:filter .2s}
+.boton:hover{filter:brightness(1.08)}
+.boton.sec{background:var(--fondo);color:var(--texto)}
+.boton.peligro{background:#F6E5E0;color:var(--peligro)}
+.total-lista{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding:14px;background:var(--principal-claro);border-radius:14px;font-size:14px}
+.total-lista b{font-size:18px;color:var(--principal)}
+.heroe{background:var(--principal);color:#fff;border-radius:24px;padding:28px;display:grid;grid-template-columns:1.2fr 1fr;gap:20px;align-items:center;margin-bottom:24px}
+.heroe .lbl{opacity:.8;font-size:14px}
+.heroe .grande{font-size:48px;font-weight:700;letter-spacing:-1.5px;line-height:1.1;margin:6px 0}
+.heroe .chico{opacity:.85;font-size:14px}
+.mini-datos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mini{background:rgba(255,255,255,.1);border-radius:14px;padding:14px}
+.mini span{display:block;font-size:12px;opacity:.8}
+.mini b{font-size:19px}
+.tarifa{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:13px;opacity:.9}
+.tarifa input{width:70px;border:none;border-radius:8px;padding:6px 8px;font-size:14px;background:rgba(255,255,255,.15);color:#fff;outline:none}
+.barra{margin-bottom:14px}
+.barra-cab{display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px}
+.barra-cab span{color:var(--suave)}
+.barra-fondo{height:10px;background:var(--fondo);border-radius:999px;overflow:hidden}
+.barra-relleno{height:100%;border-radius:999px;transition:width .6s ease}
+.consejo{display:flex;gap:12px;padding:14px 0;font-size:14px;line-height:1.55}
+.consejo+.consejo{border-top:1px solid var(--linea)}
+.consejo .punto{width:30px;height:30px;border-radius:10px;background:var(--acento-claro);color:var(--acento);display:grid;place-items:center;flex-shrink:0}
+.consejo .punto svg{width:16px;height:16px}
+.consejo b{color:var(--texto)}
+.grafico{overflow-x:auto;margin:0 -6px;padding:0 6px}
+.formula{background:var(--fondo);border-radius:14px;padding:14px 16px;font-size:14px;line-height:1.6;margin-top:16px}
+.estado{display:flex;gap:12px;align-items:center;padding:14px 16px;border-radius:14px;margin-top:12px;font-size:14px;line-height:1.5}
+.estado .luz{width:12px;height:12px;border-radius:50%;flex-shrink:0}
+.leyenda{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--suave);margin-bottom:12px}
+.leyenda span{display:flex;align-items:center;gap:6px}
+.leyenda i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.tipos{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
+.tipo-card{background:var(--tarjeta);border-radius:20px;padding:20px;box-shadow:var(--sombra);font-size:14px;line-height:1.6;color:var(--suave)}
+.tipo-card h4{margin:10px 0 6px;font-size:15px;color:var(--texto)}
+.capa{position:fixed;inset:0;background:rgba(30,42,50,.35);z-index:40;opacity:0;pointer-events:none;transition:opacity .25s}
+.capa.abierta{opacity:1;pointer-events:auto}
+.hoja{position:fixed;left:50%;bottom:0;transform:translate(-50%,105%);visibility:hidden;width:100%;max-width:560px;max-height:90vh;overflow-y:auto;background:var(--tarjeta);border-radius:24px 24px 0 0;z-index:50;padding:8px 24px 28px;transition:transform .3s ease,visibility 0s linear .3s}
+.hoja.ancha{max-width:760px}
+.hoja.abierta{transform:translate(-50%,0);visibility:visible;transition:transform .3s ease,visibility 0s}
+.agarre{width:40px;height:4px;border-radius:999px;background:var(--linea);margin:8px auto 14px}
+.hoja-cab{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.hoja-cab h3{margin:0;font-size:19px}
+.hoja-cab p{margin:2px 0 0;font-size:13px;color:var(--suave)}
+.cerrar{margin-left:auto;border:none;background:var(--fondo);width:34px;height:34px;border-radius:10px;cursor:pointer;display:grid;place-items:center;color:var(--suave)}
+.campo{margin-bottom:16px}
+.campo label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+.campo .ayuda{font-size:12px;color:var(--suave);margin-top:5px;line-height:1.5}
+.campo input,.campo select{width:100%;border:1.5px solid var(--linea);border-radius:12px;padding:12px 14px;font-size:15px;color:var(--texto);background:var(--tarjeta);outline:none;transition:border-color .2s}
+.campo input:focus,.campo select:focus{border-color:var(--principal)}
+.campo input:disabled{background:var(--fondo);color:var(--suave)}
+.campo.error input{border-color:var(--peligro)}
+.campo .msg{font-size:12px;color:var(--peligro);margin-top:5px;min-height:0}
+.fila2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.acciones{display:flex;gap:10px;margin-top:8px}
+.acciones .boton{flex:1}
+.cifras{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:20px}
+.cifra{background:var(--fondo);border-radius:14px;padding:12px}
+.cifra span{display:block;font-size:11px;color:var(--suave)}
+.cifra b{font-size:17px}
+.sub{font-size:14px;font-weight:700;margin:18px 0 8px}
+.explica{background:var(--fondo);border-radius:14px;padding:14px 16px;font-size:14px;line-height:1.6;color:var(--suave);margin-top:12px}
+.aviso{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--texto);color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;z-index:60;opacity:0;transition:all .3s;pointer-events:none}
+.aviso.ver{opacity:1;transform:translate(-50%,0)}
+.barra-abajo{display:none}
+@media (min-width:861px){
+#sec1 .dos>.tarjeta:last-child{position:sticky;top:88px;max-height:calc(100vh - 108px);overflow-y:auto}
+}
+@media (max-width:860px){
+.dos,.heroe{grid-template-columns:1fr}
+.tipos{grid-template-columns:1fr}
+.cifras{grid-template-columns:1fr 1fr}
+.pestanas{display:none}
+.cabecera-in{justify-content:space-between}
+main{padding:20px 16px 110px}
+.titulo{font-size:22px}
+.heroe .grande{font-size:40px}
+.barra-abajo{display:flex;position:fixed;bottom:0;left:0;right:0;background:var(--tarjeta);border-top:1px solid var(--linea);z-index:30;padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
+.barra-abajo button{flex:1;border:none;background:none;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:600;color:var(--suave);padding:6px 0;cursor:pointer}
+.barra-abajo button.activa{color:var(--principal)}
+.barra-abajo svg{width:22px;height:22px}
+.aviso{bottom:90px}
+.hoja{padding:8px 18px 28px}
+}
+/* Luz cálida: degradado amarillo a naranja */
+body{background:radial-gradient(ellipse 90% 420px at 50% 0,rgba(255,196,61,.38),transparent 100%) no-repeat,var(--fondo)}
+.cabecera{background:linear-gradient(90deg,#FBE24A,#F5AE2E 55%,#EF7B12);border-bottom:none;box-shadow:0 4px 22px rgba(240,140,20,.35)}
+.pestanas{background:rgba(255,255,255,.4)}
+.pestana{color:var(--texto)}
+.pago-mini,.pago-mini b{color:var(--texto)}
+.subtitulo{color:#4A545B}
+</style>
+<style>
+.verde{--c:#1F6F64;--cf:#E4F0EE}
+.ambar{--c:#B9791A;--cf:#FBF1DF}
+.rojo{--c:#C8553D;--cf:#F6E5E0}
+.circ-chip{display:inline-flex;align-items:center;gap:7px}
+.circ-chip i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.circ-cab{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px}
+.circ-cab h3{font-size:19px}
+.datos-circ{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.pill{background:var(--fondo);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:600;color:var(--suave)}
+.pill b{color:var(--texto)}
+.res-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:24px}
+.res{background:var(--tarjeta);border-radius:20px;padding:22px;box-shadow:var(--sombra);border-top:5px solid var(--c)}
+.res-cab{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.res-cab h3{margin:0;font-size:17px}
+.sello{background:var(--cf);color:var(--c);font-size:12px;font-weight:700;padding:5px 11px;border-radius:999px;white-space:nowrap}
+.tabla{width:100%;border-collapse:collapse;font-size:13px}
+.tabla th{text-align:left;color:var(--suave);font-weight:600;font-size:12px;padding:8px 6px;border-bottom:1px solid var(--linea)}
+.tabla td{padding:9px 6px;border-bottom:1px solid var(--linea)}
+.tabla td b{font-weight:700}
+.ok{color:#1F6F64;font-weight:700}
+.mal{color:#C8553D;font-weight:700}
+.alerta{display:flex;gap:10px;padding:11px 12px;border-radius:12px;font-size:13px;line-height:1.5;margin-top:10px;background:var(--cf)}
+.alerta .luz{width:9px;height:9px;border-radius:50%;background:var(--c);margin-top:5px;flex-shrink:0}
+.ops-btn{margin-top:14px;width:100%;border:1.5px solid var(--linea);background:none;border-radius:12px;padding:10px;font-weight:600;font-size:13px;cursor:pointer;color:var(--principal)}
+.ops{display:none;margin-top:12px;background:var(--fondo);border-radius:14px;padding:14px 16px;font-size:13px;line-height:1.7}
+.ops.ver{display:block}
+.ops .paso{margin-bottom:10px}
+.ops .paso b{color:var(--texto)}
+.ops .f{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;background:#fff;border-radius:8px;padding:6px 10px;display:inline-block;margin-top:3px}
+.uso{margin-bottom:14px}
+.uso-cab{display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px}
+.uso-cab span{color:var(--suave)}
+.uso-fondo{position:relative;height:12px;background:var(--fondo);border-radius:999px;overflow:visible}
+.uso-relleno{height:100%;border-radius:999px;background:var(--c);transition:width .6s ease}
+.limite{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--texto);opacity:.5}
+.teoria{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.formula-card{background:var(--tarjeta);border-radius:20px;padding:20px 22px;box-shadow:var(--sombra);font-size:14px;line-height:1.6;color:var(--suave)}
+.formula-card h3{margin:0 0 8px;font-size:16px;color:var(--texto)}
+.eq{font-size:20px;font-weight:700;color:var(--principal);background:var(--principal-claro);border-radius:12px;padding:12px;text-align:center;margin:10px 0;letter-spacing:.3px}
+.simbolos{font-size:13px;margin:0;padding-left:18px}
+.nota-legal{font-size:12px;color:var(--suave);line-height:1.6;margin-top:20px;text-align:center}
+.gris{--c:#6B7780;--cf:#EEF0F1}
+.azul{--c:#5B6CB2;--cf:#ECEEF7}
+.accion{display:flex;gap:8px;align-items:flex-start;font-weight:700;font-size:14px;line-height:1.45;color:var(--c);background:var(--cf);border-radius:12px;padding:10px 12px;margin:0 0 14px}
+.accion svg{flex-shrink:0;margin-top:1px}
+.dos-in{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.catalogo.apagado{opacity:.4;filter:grayscale(.7)}
+.leyenda{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--suave);margin:-6px 0 14px;line-height:1.4}
+.leyenda span{display:inline-flex;align-items:center;gap:6px}
+.leyenda i{width:10px;height:10px;border-radius:3px;flex-shrink:0}
+.aviso.con-boton{pointer-events:auto;display:flex;align-items:center;gap:16px}
+.deshacer{border:none;background:none;color:#F5C26B;font-weight:700;cursor:pointer;font-size:14px;padding:0;font-family:inherit;text-decoration:underline}
+.sim-ctrl{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.sim-ctrl button{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--linea);background:var(--tarjeta);font-weight:700;font-size:16px;cursor:pointer;color:var(--texto);font-family:inherit}
+.sim-ctrl b{min-width:42px;text-align:center;font-size:13px}
+.aparato.apagado{opacity:.45}
+.sim-res{background:var(--fondo);border-radius:16px;padding:16px}
+.sim-grande{font-size:26px;font-weight:700;color:var(--c);margin:4px 0}
+.barra-res{display:flex;justify-content:flex-end;margin:-6px 0 20px}
+#informe{display:none}
+@media print{body>*{display:none!important}body{background:#fff!important}#informe{display:block!important;font-family:'Plus Jakarta Sans',Arial,sans-serif;color:#1E2A32;font-size:12px;line-height:1.5;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+#informe h1{font-size:22px;margin:0 0 4px;color:#1F6F64}
+#informe h2{font-size:16px;margin:18px 0 6px;padding-bottom:4px;border-bottom:2px solid #E3A33B}
+#informe table{width:100%;border-collapse:collapse;margin:6px 0}
+#informe th,#informe td{border:1px solid #D9D4CA;padding:5px 7px;text-align:left;vertical-align:top}
+#informe th{background:#F4F1EA}
+#informe .inf-circ{margin-bottom:10px}
+#informe h2{break-after:avoid}
+#informe table,#informe .paso{break-inside:avoid}
+#informe .inf-accion{font-weight:700;padding:6px 10px;border-radius:8px;margin:6px 0}
+#informe .paso{margin-bottom:6px}
+#informe .f{font-family:Consolas,monospace;background:#F4F1EA;border-radius:4px;padding:2px 6px;display:inline-block}
+#informe .pie{font-size:10px;color:#6B7780;margin-top:16px}
+.nota-general{font-size:12px;opacity:.78;margin-top:12px;line-height:1.5}
+.pasos{display:flex;gap:8px;margin:0 0 22px;background:var(--tarjeta);border-radius:16px;padding:8px;box-shadow:var(--sombra)}
+.paso-b{flex:1;display:flex;align-items:center;gap:10px;border:none;background:none;border-radius:12px;padding:10px 12px;cursor:pointer;text-align:left;font-size:13px;color:var(--suave)}
+.paso-b .n{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--fondo);color:var(--suave);flex-shrink:0}
+.paso-b b{display:block;color:var(--texto);font-size:14px}
+.paso-b.activo{background:var(--principal-claro)}
+.paso-b.activo .n{background:var(--principal);color:#fff}
+.paso-b.hecho .n{background:#CFE5E1;color:var(--principal)}
+.etapa{display:inline-block;font-size:11px;font-weight:700;color:var(--principal);background:var(--principal-claro);border-radius:999px;padding:3px 10px;margin-bottom:8px}
+.tipos-circ{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.tipo-b{border:1.5px solid var(--linea);background:var(--tarjeta);border-radius:14px;padding:14px 8px;cursor:pointer;text-align:center;transition:all .2s;font-family:inherit}
+.tipo-b:hover{border-color:var(--principal)}
+.tipo-b svg{width:26px;height:26px}
+.tipo-b b{display:block;font-size:13px;margin-top:6px;color:var(--texto)}
+.tipo-b span{display:block;font-size:11px;color:var(--suave);margin-top:2px;line-height:1.3}
+.tipo-b.activa{border-color:var(--principal);background:var(--principal-claro)}
+.opciones{display:flex;flex-wrap:wrap;gap:8px}
+.opcion{border:1.5px solid var(--linea);background:var(--tarjeta);border-radius:12px;padding:10px 14px;font-size:14px;font-weight:600;cursor:pointer;color:var(--texto);font-family:inherit;transition:all .2s}
+.opcion span{display:block;font-size:11px;font-weight:500;color:var(--suave)}
+.opcion.activa{border-color:var(--principal);background:var(--principal);color:#fff}
+.opcion.activa span{color:#DDEDEA}
+.opcion.nose{border-style:dashed}
+.campo .lbl{display:block;font-size:13px;font-weight:600;margin-bottom:8px}
+.ayuda-link{border:none;background:none;color:var(--principal);font-weight:600;font-size:13px;cursor:pointer;padding:0;text-decoration:underline;font-family:inherit}
+.revisar{margin:10px 0 0;padding-left:20px;font-size:13px;line-height:1.7}
+.dibujo{background:var(--fondo);border-radius:16px;padding:14px;margin:8px 0 6px;text-align:center}
+@media (max-width:860px){.paso-b{flex-direction:column;text-align:center;gap:4px;padding:8px 4px;font-size:11px}.paso-b span.sub{display:none}.tipos-circ{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:860px){.res-grid,.teoria{grid-template-columns:1fr}.pago-mini{white-space:normal;text-align:right;font-size:12px;max-width:130px;line-height:1.3}.marca span{display:none}.heroe .grande{font-size:30px!important}}
+</style>
+</head>
+<body>
+
+<header class="cabecera">
+<div class="cabecera-in">
+<div class="marca">
+<div class="marca-logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div>
+EcoWatt <span style="font-weight:500;font-size:15px">Instalación</span>
+</div>
+<nav class="pestanas">
+<button class="pestana activa" id="tab1" onclick="irA(1)">Mis circuitos</button>
+<button class="pestana" id="tab2" onclick="irA(2)">Resultados</button>
+<button class="pestana" id="tab3" onclick="irA(3)">Teoría</button>
+</nav>
+<div class="pago-mini" id="estadoArriba">Sin circuitos</div>
+</div>
+</header>
+
+<main>
+
+<div class="pasos" id="pasos"></div>
+
+<section class="seccion activa" id="sec1">
+<h1 class="titulo">Arma los circuitos de tu casa</h1>
+<p class="subtitulo">Cada circuito sale del tablero con su propia llave y su propio cable. Elige tus circuitos, agrega los aparatos de cada uno y EcoWatt revisa si la llave y el cable de cada circuito son adecuados. <button class="ayuda-link" onclick="abrir('hojaGuia')">¿Cómo leo mi llave y mi cable?</button></p>
+<div class="dos">
+<div class="tarjeta">
+<span class="etapa">Paso 1</span>
+<div class="lista-cab">
+<div>
+<h3>Tus circuitos</h3>
+<p class="nota" style="margin:0">Cada llave de tu tablero es un circuito</p>
+</div>
+<div class="enlaces">
+<button class="enlace" onclick="cargarEjemplo()">Ver ejemplo</button>
+<button class="enlace gris" onclick="limpiar()">Limpiar</button>
+</div>
+</div>
+<div class="chips" id="chipsCirc"></div>
+<div id="circuitoSel"></div>
+</div>
+<div class="tarjeta">
+<span class="etapa">Paso 2</span>
+<h3>Agrega aparatos</h3>
+<p class="nota" id="destino">Primero crea un circuito</p>
+<div class="buscador">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B7780" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+<input type="text" id="buscar" placeholder="Busca: refrigeradora, ducha, foco..." oninput="mostrarCatalogo()">
+</div>
+<div class="chips" id="chips"></div>
+<div class="leyenda"><span><i style="background:#5B6CB2"></i><b>Motor:</b> pide un pico al arrancar</span><span><i style="background:#2A9D8F"></i><b>Electrónico:</b> consumo estable</span><span><i style="background:#D9734E"></i><b>Resistencia:</b> calienta y pide mucha corriente</span></div>
+<div class="catalogo" id="catalogo"></div>
+</div>
+</div>
+</section>
+
+<section class="seccion" id="sec2">
+<h1 class="titulo">¿Tu instalación es adecuada?</h1>
+<p class="subtitulo">Revisamos cada circuito como si todos sus aparatos estuvieran prendidos a la vez, que es el caso más exigente.</p>
+<div class="barra-res"><button class="boton" onclick="generarInforme()">Descargar informe (PDF)</button></div>
+<div class="heroe">
+<div>
+<div class="lbl">Resultado general</div>
+<div class="grande" id="hVeredicto" style="font-size:36px">-</div>
+<div class="chico" id="hDetalle"></div>
+<div class="nota-general">* La llave general se calcula con todos los aparatos encendidos a la vez, que casi nunca pasa. Por eso puede quedar sobredimensionada: el valor real lo define un electricista con la máxima demanda y la potencia contratada.</div>
+</div>
+<div class="mini-datos">
+<div class="mini"><span>Potencia total</span><b id="hP">0 W</b></div>
+<div class="mini"><span>Corriente total</span><b id="hI">0.00 A</b></div>
+<div class="mini"><span>Llave general sugerida*</span><b id="hLlave">-</b></div>
+<div class="mini"><span>Cable alimentador sugerido</span><b id="hCable">-</b></div>
+</div>
+</div>
+<div class="tarjeta">
+<h3>Diagrama de tu tablero</h3>
+<p class="nota">Cada circuito es una rama en paralelo con su llave y su cable. Toca un circuito para ver sus operaciones.</p>
+<div class="grafico" id="diagrama"></div>
+<div class="formula" id="kirchhoff"></div>
+</div>
+<div class="res-grid" id="resultados"></div>
+<div class="dos" style="margin-top:24px">
+<div class="tarjeta">
+<h3>¿Cuánto se exige al cable?</h3>
+<p class="nota">Corriente del circuito comparada con lo que soporta su cable actual. La raya marca el 100 %.</p>
+<div id="usoCable"></div>
+</div>
+<div class="tarjeta">
+<h3>Caída de tensión en el cable</h3>
+<p class="nota">Con el cable actual. La raya marca el máximo recomendado de 4 %.</p>
+<div id="usoCaida"></div>
+</div>
+</div>
+<div class="tarjeta" style="margin-top:24px">
+<span class="etapa">Simulador</span>
+<h3>¿Qué pasa si…?</h3>
+<p class="nota">Enciende y apaga aparatos para ver cuándo salta la llave. Esto no cambia la recomendación: la recomendación siempre se calcula con todo encendido.</p>
+<div class="chips" id="simChips"></div>
+<div class="dos" style="gap:18px">
+<div id="simLista"></div>
+<div id="simRes"></div>
+</div>
+</div>
+</section>
+
+<section class="seccion" id="sec3">
+<h1 class="titulo">Teoría que usamos</h1>
+<p class="subtitulo">Estas son las leyes y fórmulas del curso con las que EcoWatt justifica cada resultado.</p>
+<div class="tarjeta" style="margin-bottom:20px">
+<h3>Símbolos y unidades</h3>
+<table class="tabla">
+<tr><th>Símbolo</th><th>Nombre</th><th>Unidad</th><th>Qué significa</th></tr>
+<tr><td><b>U</b></td><td>Tensión</td><td>Voltio (V)</td><td>En las casas del Perú es 220 V</td></tr>
+<tr><td><b>I</b></td><td>Corriente</td><td>Amperio (A)</td><td>Cantidad de electricidad que circula</td></tr>
+<tr><td><b>P</b></td><td>Potencia</td><td>Watt (W)</td><td>Viene en la etiqueta del aparato</td></tr>
+<tr><td><b>R</b></td><td>Resistencia</td><td>Ohmio (Ω)</td><td>Oposición al paso de la corriente</td></tr>
+<tr><td><b>ρ</b></td><td>Resistividad del cobre</td><td>Ω·mm²/m</td><td>0.0175 para el cobre</td></tr>
+<tr><td><b>L</b></td><td>Longitud del circuito</td><td>Metro (m)</td><td>Distancia del tablero al último punto</td></tr>
+<tr><td><b>S</b></td><td>Sección del cable</td><td>mm²</td><td>Grosor del cable: 1.5, 2.5, 4, 6...</td></tr>
+<tr><td><b>ΔU</b></td><td>Caída de tensión</td><td>Voltio (V)</td><td>Tensión que se pierde en el cable</td></tr>
+</table>
+</div>
+<div class="teoria">
+<div class="formula-card">
+<h3>1. Potencia eléctrica</h3>
+La potencia de un aparato es la tensión por la corriente. Despejando, obtenemos la corriente que pide cada aparato.
+<div class="eq">P = U × I &nbsp;→&nbsp; I = P / U</div>
+Ejemplo: una ducha de 3 500 W pide I = 3 500 / 220 = 15.91 A.
+</div>
+<div class="formula-card">
+<h3>2. Primera ley de Kirchhoff</h3>
+Los aparatos de un circuito y los circuitos del tablero están en paralelo. La corriente que entra por una llave es la suma de las corrientes de sus ramas.
+<div class="eq">I total = I1 + I2 + I3 + ...</div>
+Por eso la llave general debe soportar la suma de todos los circuitos.
+</div>
+<div class="formula-card">
+<h3>3. Corriente de diseño</h3>
+No se elige la llave justo con la corriente de uso: se deja un margen del 25 % para que no trabaje al límite.
+<div class="eq">I diseño = 1.25 × I</div>
+Luego se elige la menor llave comercial mayor o igual que I diseño.
+</div>
+<div class="formula-card">
+<h3>4. Regla de protección</h3>
+La llave debe saltar antes de que el cable se caliente. Por eso siempre debe cumplirse:
+<div class="eq">I carga ≤ I llave ≤ I cable</div>
+Si la llave es más grande que lo que soporta el cable, el cable puede calentarse sin que la llave salte. Solo el alumbrado puede usar cable de 1.5 mm² y llave de 10 A; en los demás circuitos usamos como mínimo 2.5 mm² y 16 A, porque ahí se puede enchufar cualquier aparato (valores referenciales).
+</div>
+<div class="formula-card">
+<h3>5. Resistencia del cable</h3>
+El cable también es una resistencia. Depende del material, del largo y del grosor. Se multiplica por 2 porque la corriente va por la fase y regresa por el neutro.
+<div class="eq">R = ρ × 2L / S</div>
+Un cable más largo o más delgado tiene más resistencia.
+</div>
+<div class="formula-card">
+<h3>6. Caída de tensión (ley de Ohm)</h3>
+Al pasar la corriente por la resistencia del cable se pierde algo de tensión. Si se pierde mucha, los aparatos funcionan mal.
+<div class="eq">ΔU = I × R &nbsp;·&nbsp; ΔU% = ΔU / U × 100</div>
+Valor recomendado: no pasar del 4 % hasta el punto más alejado (límite usado en proyectos peruanos según la Regla 050-102 del CNE-Utilización).
+</div>
+<div class="formula-card">
+<h3>7. Calor en el cable (efecto Joule)</h3>
+La potencia que se pierde en el cable se convierte en calor. Si la corriente es muy alta para el grosor del cable, se calienta y puede dañar el aislamiento.
+<div class="eq">P pérdida = I² × R</div>
+Por eso los aparatos de mucha potencia necesitan cables más gruesos.
+</div>
+<div class="formula-card">
+<h3>8. Motores y arranque</h3>
+Los aparatos con motor (refrigeradora, lavadora, bomba) piden de 3 a 7 veces su corriente al arrancar, por un instante. Las llaves termomagnéticas de casa están hechas para tolerar ese pico corto, pero conviene no juntar varios motores en un circuito pequeño.
+</div>
+<div class="formula-card" style="grid-column:1/-1">
+<h3>9. Interruptor diferencial y puesta a tierra</h3>
+La <b>llave termomagnética</b> protege al <b>cable</b>: salta por sobrecarga o cortocircuito. Pero una fuga pequeña de corriente a través de una persona (por ejemplo, 0.05 A) es muy peligrosa y no llega a hacerla saltar. Por eso <b>la llave termomagnética no sustituye al interruptor diferencial</b>.
+<div class="eq">I fuga = I fase − I neutro &nbsp;·&nbsp; si I fuga &gt; 30 mA → el diferencial corta</div>
+El <b>interruptor diferencial</b> compara la corriente que va por la fase con la que regresa por el neutro. Si falta corriente, es porque se está escapando (por una persona o una carcasa) y corta en milisegundos. Protege a las <b>personas</b>.<br><br>
+La <b>puesta a tierra</b> es el tercer cable del tomacorriente, normalmente verde o verde con amarillo, unido a un pozo a tierra. Lleva la fuga a tierra para que la carcasa metálica de un aparato no quede con tensión. El diferencial y la tierra trabajan juntos: uno no reemplaza al otro.<br><br>
+Son muy importantes en el <b>baño, la cocina y la lavandería</b>, porque el agua y los pisos mojados facilitan que la corriente pase por el cuerpo.
+<div class="alerta azul" style="margin-top:12px"><span class="luz"></span><span>Según el CNE-Utilización, Regla 020-132 (modificada por la R.M. 175-2008-MEM/DM): toda instalación eléctrica debe estar protegida con interruptor diferencial; donde personas no calificadas usan los equipos, de no más de 30 mA; en viviendas se aplica la Regla 150-400; y el diferencial nunca sustituye al sistema de puesta a tierra.</span></div>
+</div>
+</div>
+<div class="tarjeta" style="margin-top:20px">
+<h3>Tabla de cables y llaves que usamos</h3>
+<p class="nota">Cable de cobre con aislamiento termoplástico, dentro de tubo. Valores referenciales.</p>
+<table class="tabla" id="tablaCables"></table>
+<p class="nota" style="margin:12px 0 0">Llaves comerciales: 10, 16, 20, 25, 32, 40, 50 y 63 A.</p>
+</div>
+<p class="nota-legal">EcoWatt Instalación es una herramienta educativa del curso de Electricidad. Verificado con el CNE-Utilización: diferencial de 30 mA como máximo y que no reemplaza a la puesta a tierra (Regla 020-132). Son referenciales: la capacidad de los cables, los mínimos de 2.5 mm² y 16 A, el margen de 25 % y la corriente de arranque de los motores. Los valores son referenciales: cualquier cambio en una instalación real debe hacerlo un electricista calificado siguiendo el Código Nacional de Electricidad.</p>
+</section>
+
+</main>
+
+<nav class="barra-abajo">
+<button class="activa" id="btab1" onclick="irA(1)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>Circuitos</button>
+<button id="btab2" onclick="irA(2)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="m9 12 2 2 4-4"/></svg>Resultados</button>
+<button id="btab3" onclick="irA(3)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2zM8 7h6M8 11h6"/></svg>Teoría</button>
+</nav>
+
+<div class="capa" id="capa" onclick="cerrarTodo()"></div>
+
+<div class="hoja" id="hoja">
+<div class="agarre"></div>
+<div class="hoja-cab">
+<div class="ico" id="fIco"></div>
+<div>
+<h3 id="fTitulo">Aparato</h3>
+<p id="fSub">Datos de la etiqueta</p>
+</div>
+<button class="cerrar" onclick="cerrarTodo()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+</div>
+<div class="campo" id="cNomAp" style="display:none">
+<label for="fNomAp">Nombre del aparato</label>
+<input type="text" id="fNomAp" maxlength="30" placeholder="Ejemplo: Taladro">
+<div class="msg" id="mNomAp"></div>
+</div>
+<div class="campo" id="cTipoAp" style="display:none">
+<label for="fTipoAp">¿Cómo funciona?</label>
+<select id="fTipoAp"><option value="Motor">Motor: gira (taladro, bomba, compresora)</option><option value="Electrónico">Electrónico: pantallas, cargadores, equipos</option><option value="Resistencia">Resistencia: calienta (estufa, horno, plancha)</option></select>
+</div>
+<div class="campo" id="cW">
+<label for="fW">Potencia (W)</label>
+<input type="number" id="fW" min="1" max="10000" step="1" oninput="limitar(this,1,10000)">
+<div class="ayuda">Está en la etiqueta del aparato. El valor escrito es un promedio por si no la tienes.</div>
+<div class="msg" id="mW"></div>
+</div>
+<div class="campo" id="cC">
+<label for="fC">Cantidad</label>
+<input type="number" id="fC" min="1" max="50" step="1" oninput="limitar(this,1,50)">
+<div class="msg" id="mC"></div>
+</div>
+<div class="acciones">
+<button class="boton sec" onclick="cerrarTodo()">Cancelar</button>
+<button class="boton" id="fBoton" onclick="guardarAparato()">Agregar</button>
+</div>
+</div>
+
+<div class="hoja ancha" id="hojaCirc">
+<div class="agarre"></div>
+<div class="hoja-cab">
+<div class="ico" style="background:var(--principal-claro)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F6F64" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div>
+<div>
+<h3 id="cTitulo">Nuevo circuito</h3>
+<p>Toca las opciones. Si no sabes algo, déjalo en «No sé».</p>
+</div>
+<button class="cerrar" onclick="cerrarTodo()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+</div>
+<div class="campo"><span class="lbl">¿Qué circuito es?</span><div class="tipos-circ" id="optTipo"></div></div>
+<div class="campo" id="cNom" style="display:none">
+<label for="cNombre">Nombre del circuito</label>
+<input type="text" id="cNombre" maxlength="24" placeholder="Ejemplo: Taller">
+<div class="msg" id="mNom"></div>
+</div>
+<div class="campo"><span class="lbl">¿Qué tan lejos del tablero está?</span><div class="opciones" id="optLargo"></div>
+<div id="metrosCaja" style="display:none;margin-top:10px"><input type="number" id="fMetros" min="1" max="200" step="1" placeholder="Metros, ej: 18" oninput="limitar(this,1,200)"><div class="msg" id="mMetros"></div></div></div>
+<div class="campo"><span class="lbl">Llave actual de este circuito</span><div class="opciones" id="optLlave"></div>
+<div id="llaveOtroCaja" style="display:none;margin-top:10px"><input type="number" id="fLlaveOtro" min="1" max="125" step="1" placeholder="Amperios, ejemplo: 40" oninput="limitar(this,1,125)"><div class="msg" id="mLlaveOtro"></div></div></div>
+<div class="campo"><span class="lbl">Cable actual</span><div class="opciones" id="optCable"></div>
+<div id="cableOtroCaja" style="display:none;margin-top:10px"><div class="dos-in"><input type="number" id="fCableOtro" min="0.5" max="300" step="0.5" placeholder="mm², ej: 10" oninput="limitar(this,0.5,300)"><input type="number" id="fCableCap" min="1" max="500" step="1" placeholder="Soporta (A)" oninput="limitar(this,1,500)"></div><div class="ayuda">Si escribes 6, 10 o 16 mm² ya conocemos cuánto soporta. Para otro valor, copia la corriente de la ficha del fabricante.</div><div class="msg" id="mCableOtro"></div></div>
+<div class="ayuda" style="margin-top:8px"><button class="ayuda-link" onclick="abrir('hojaGuia')">¿Cómo sé qué llave y qué cable tengo?</button></div></div>
+<div class="acciones">
+<button class="boton peligro" id="cBorrar" onclick="borrarCircuito()">Eliminar</button>
+<button class="boton" onclick="guardarCircuito()">Guardar</button>
+</div>
+</div>
+
+<div class="hoja ancha" id="hojaGuia">
+<div class="agarre"></div>
+<div class="hoja-cab">
+<div class="ico" style="background:var(--acento-claro)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E3A33B" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></div>
+<div>
+<h3>¿Cómo leo mi llave y mi cable?</h3>
+<p>Solo mira, no toques nada</p>
+</div>
+<button class="cerrar" onclick="cerrarTodo()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+</div>
+<div class="sub" style="margin-top:0">1. La llave (en el tablero)</div>
+<div class="dibujo">
+<svg width="100%" viewBox="0 0 420 170" style="max-width:420px" font-family="Plus Jakarta Sans, sans-serif">
+<rect x="40" y="10" width="90" height="150" rx="10" fill="#fff" stroke="#9AA3AA" stroke-width="2"/>
+<rect x="62" y="30" width="46" height="40" rx="6" fill="#1E2A32"/>
+<rect x="72" y="36" width="26" height="16" rx="3" fill="#E3A33B"/>
+<rect x="55" y="92" width="60" height="32" rx="8" fill="#FBF1DF" stroke="#E3A33B" stroke-width="2.5"/>
+<text x="85" y="114" font-size="18" font-weight="700" text-anchor="middle" fill="#1E2A32">C16</text>
+<text x="85" y="146" font-size="10" text-anchor="middle" fill="#6B7780">230/400V</text>
+<path d="M118 108H200" stroke="#E3A33B" stroke-width="2" stroke-dasharray="4 4"/>
+<text x="208" y="96" font-size="14" font-weight="700" fill="#1E2A32">C16 = 16 A</text>
+<text x="208" y="116" font-size="12" fill="#6B7780">El número después de la C</text>
+<text x="208" y="132" font-size="12" fill="#6B7780">es el amperaje de la llave.</text>
+</svg>
+</div>
+<div class="sub">2. El cable (impreso en su forro)</div>
+<div class="dibujo">
+<svg width="100%" viewBox="0 0 420 120" style="max-width:420px" font-family="Plus Jakarta Sans, sans-serif">
+<rect x="10" y="30" width="400" height="34" rx="17" fill="#C8553D"/>
+<text x="40" y="52" font-size="12" fill="#fff" opacity=".85">THW-90  450/750 V</text>
+<rect x="196" y="36" width="76" height="22" rx="6" fill="#FBF1DF" stroke="#E3A33B" stroke-width="2"/>
+<text x="234" y="52" font-size="13" font-weight="700" text-anchor="middle" fill="#1E2A32">2.5 mm²</text>
+<text x="290" y="52" font-size="12" fill="#fff" opacity=".85">CU  2026</text>
+<text x="210" y="96" font-size="13" text-anchor="middle" fill="#1E2A32">Busca el número con <tspan font-weight="700">mm²</tspan>. Ese es el grosor del cable.</text>
+</svg>
+</div>
+<table class="tabla" id="tablaAwg"></table>
+<div class="alerta ambar"><span class="luz"></span><span>Mira el tablero sin tocar los cables. Si necesitas abrir la tapa, primero baja la llave general y pide ayuda a un adulto o a un electricista. Si no encuentras el dato, elige «No sé»: EcoWatt te dirá qué deberías tener.</span></div>
+<div class="acciones" style="margin-top:16px"><button class="boton" onclick="cerrarTodo()">Entendido</button></div>
+</div>
+
+<div class="aviso" id="aviso"></div>
+<div id="informe"></div>
+
+<script>
+let tension = 220;
+let rho = 0.0175;
+let margen = 1.25;
+let caidaMax = 4;
+let cables = [{s: 1.5, cap: 15}, {s: 2.5, cap: 21}, {s: 4, cap: 28}, {s: 6, cap: 36}, {s: 10, cap: 50}, {s: 16, cap: 66}];
+let llaves = [10, 16, 20, 25, 32, 40, 50, 63];
+let zonas = ["Todos", "Cocina", "Sala y cuartos", "Lavandería y baño", "Iluminación"];
+let zonaActual = "Todos";
+let circuitos = [];
+let actual = -1;
+let elegido = -1;
+let editandoCirc = -1;
+let form = {tipo: "Cocina", distancia: "medio", cable: 0, llave: 0, llaveOtro: false, cableOtro: false};
+let tiposCirc = [
+  {id: "Alumbrado", icono: "foco", zona: "Iluminación", desc: "Focos y lámparas"},
+  {id: "Tomacorrientes", icono: "enchufe", zona: "Sala y cuartos", desc: "TV, laptop, cargadores"},
+  {id: "Cocina", icono: "micro", zona: "Cocina", desc: "Refri, microondas, hervidor"},
+  {id: "Baño", icono: "ducha", zona: "Lavandería y baño", desc: "Ducha o terma"},
+  {id: "Lavandería", icono: "lavadora", zona: "Lavandería y baño", desc: "Lavadora y plancha"},
+  {id: "Otro", icono: "mas", zona: "Todos", desc: "Escribe el nombre"}
+];
+let distancias = [
+  {id: "cerca", txt: "Cerca", sub: "menos de 10 m", m: 8},
+  {id: "medio", txt: "Medio", sub: "de 10 a 20 m", m: 15},
+  {id: "lejos", txt: "Lejos", sub: "más de 20 m", m: 25},
+  {id: "exacto", txt: "Metros exactos", sub: "escríbelos", m: 0}
+];
+let editandoAp = -1;
+let copiaDeshacer = null;
+let timerAviso = null;
+let simCirc = 0;
+let simOn = {};
+let humedos = ["Cocina", "Baño", "Lavandería"];
+let awg = {"1.5": "16 AWG", "2.5": "14 AWG", "4": "12 AWG", "6": "10 AWG", "10": "8 AWG", "16": "6 AWG"};
+
+let catalogo = [
+  {nombre: "Refrigeradora", icono: "refri", w: 150, tipo: "Motor", zona: "Cocina"},
+  {nombre: "Cafetera", icono: "cafetera", w: 800, tipo: "Resistencia", zona: "Cocina"},
+  {nombre: "Hervidor", icono: "hervidor", w: 1500, tipo: "Resistencia", zona: "Cocina"},
+  {nombre: "Microondas", icono: "micro", w: 1100, tipo: "Electrónico", zona: "Cocina"},
+  {nombre: "Licuadora", icono: "licuadora", w: 400, tipo: "Motor", zona: "Cocina"},
+  {nombre: "Arrocera", icono: "olla", w: 700, tipo: "Resistencia", zona: "Cocina"},
+  {nombre: "Horno eléctrico", icono: "horno", w: 1500, tipo: "Resistencia", zona: "Cocina"},
+  {nombre: "Tostadora", icono: "tostadora", w: 800, tipo: "Resistencia", zona: "Cocina"},
+  {nombre: "Freidora de aire", icono: "freidora", w: 1400, tipo: "Resistencia", zona: "Cocina"},
+  {nombre: "Cocina de inducción", icono: "induccion", w: 1800, tipo: "Electrónico", zona: "Cocina"},
+  {nombre: "Televisor", icono: "tv", w: 100, tipo: "Electrónico", zona: "Sala y cuartos"},
+  {nombre: "Laptop", icono: "laptop", w: 65, tipo: "Electrónico", zona: "Sala y cuartos"},
+  {nombre: "PC de escritorio", icono: "pc", w: 250, tipo: "Electrónico", zona: "Sala y cuartos"},
+  {nombre: "Consola", icono: "consola", w: 150, tipo: "Electrónico", zona: "Sala y cuartos"},
+  {nombre: "Router WiFi", icono: "router", w: 10, tipo: "Electrónico", zona: "Sala y cuartos"},
+  {nombre: "Cargador de celular", icono: "celular", w: 10, tipo: "Electrónico", zona: "Sala y cuartos"},
+  {nombre: "Equipo de sonido", icono: "parlante", w: 50, tipo: "Electrónico", zona: "Sala y cuartos"},
+  {nombre: "Ventilador", icono: "ventilador", w: 60, tipo: "Motor", zona: "Sala y cuartos"},
+  {nombre: "Aire acondicionado", icono: "aire", w: 1200, tipo: "Motor", zona: "Sala y cuartos"},
+  {nombre: "Calefactor", icono: "aire", w: 1500, tipo: "Resistencia", zona: "Sala y cuartos"},
+  {nombre: "Lavadora", icono: "lavadora", w: 500, tipo: "Motor", zona: "Lavandería y baño"},
+  {nombre: "Aspiradora", icono: "aspiradora", w: 1000, tipo: "Motor", zona: "Lavandería y baño"},
+  {nombre: "Plancha", icono: "plancha", w: 1000, tipo: "Resistencia", zona: "Lavandería y baño"},
+  {nombre: "Terma eléctrica", icono: "ducha", w: 1500, tipo: "Resistencia", zona: "Lavandería y baño"},
+  {nombre: "Ducha eléctrica", icono: "ducha", w: 3500, tipo: "Resistencia", zona: "Lavandería y baño"},
+  {nombre: "Secadora de pelo", icono: "secador", w: 1200, tipo: "Resistencia", zona: "Lavandería y baño"},
+  {nombre: "Bomba de agua", icono: "bomba", w: 750, tipo: "Motor", zona: "Lavandería y baño"},
+  {nombre: "Foco LED", icono: "foco", w: 9, tipo: "Electrónico", zona: "Iluminación"},
+  {nombre: "Foco ahorrador", icono: "foco", w: 20, tipo: "Electrónico", zona: "Iluminación"},
+  {nombre: "Foco incandescente", icono: "foco", w: 100, tipo: "Resistencia", zona: "Iluminación"},
+  {nombre: "Fluorescente", icono: "foco", w: 36, tipo: "Electrónico", zona: "Iluminación"}
+];
+
+let iconos = {
+  refri: "<rect x='6' y='2' width='12' height='20' rx='2'/><path d='M6 10h12M9 5v2M9 13v3'/>",
+  tv: "<rect x='2' y='4' width='20' height='13' rx='2'/><path d='M8 21h8M12 17v4'/>",
+  ventilador: "<circle cx='12' cy='10' r='7'/><circle cx='12' cy='10' r='1.5'/><path d='M12 8.5c0-3 3-3.5 3-1.5M13.5 10.5c2.5 1.5 1.5 4-.5 3.5M10.5 10.5c-2.5 1.5-3.5-1-2-2.5M12 17v4M8 21h8'/>",
+  foco: "<path d='M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z'/>",
+  laptop: "<rect x='4' y='5' width='16' height='11' rx='1.5'/><path d='M2 19h20'/>",
+  lavadora: "<rect x='4' y='2' width='16' height='20' rx='2'/><circle cx='12' cy='13' r='4.5'/><path d='M7 5.5h2'/>",
+  plancha: "<path d='M3 17h18c0-5-3-9-9-9H8'/><path d='M3 17l3-6'/><path d='M7 20h10'/>",
+  ducha: "<path d='M4 4h5a6 6 0 0 1 6 6v1'/><path d='M11 11h8'/><path d='M12 15v2M15 15v2M18 15v2M13.5 19v2M16.5 19v2'/>",
+  hervidor: "<path d='M6 20h12l-1-10H7z'/><path d='M9 10V8a3 3 0 0 1 6 0v2'/><path d='M17 13h1.5a2 2 0 0 0 0-4H17'/>",
+  micro: "<rect x='2' y='5' width='20' height='14' rx='2'/><rect x='5' y='8' width='10' height='8' rx='1'/><path d='M18 9v.5M18 12v.5M18 15v.5'/>",
+  aire: "<rect x='2' y='4' width='20' height='8' rx='2'/><path d='M6 9h12'/><path d='M7 15c1 1 1 2 0 3M12 15c1 1 1 2 0 3M17 15c1 1 1 2 0 3'/>",
+  router: "<rect x='3' y='13' width='18' height='7' rx='2'/><path d='M7 16.5h.01M12 13V8'/><path d='M8.5 9.5a5 5 0 0 1 7 0M6 7a8.5 8.5 0 0 1 12 0'/>",
+  celular: "<rect x='7' y='2' width='10' height='20' rx='2'/><path d='M11 18h2'/>",
+  licuadora: "<path d='M7 3h10l-1.5 10h-7z'/><rect x='7' y='13' width='10' height='8' rx='1.5'/><path d='M12 16.5v1'/>",
+  olla: "<path d='M4 10h16v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z'/><path d='M2 10h20M10 6h4M12 6v4'/>",
+  enchufe: "<path d='M9 2v5M15 2v5'/><path d='M6 7h12v4a6 6 0 0 1-12 0z'/><path d='M12 17v5'/>",
+  cafetera: "<path d='M4 9h12v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z'/><path d='M16 11h2a3 3 0 0 1 0 6h-2M8 3v3M12 3v3'/>",
+  tostadora: "<rect x='3' y='9' width='18' height='11' rx='4'/><path d='M7 9V5h10v4M18 13v3'/>",
+  horno: "<rect x='3' y='3' width='18' height='18' rx='2'/><path d='M3 8h18M7 5.5h.01M11 5.5h.01'/><rect x='6' y='11' width='12' height='7' rx='1'/>",
+  freidora: "<path d='M6 3h12l1 17H5z'/><path d='M8 13h8M10 17h4M10 7h4'/>",
+  induccion: "<rect x='2' y='4' width='20' height='16' rx='2'/><circle cx='8' cy='11' r='3'/><circle cx='16' cy='11' r='3'/><path d='M7 17h10'/>",
+  impresora: "<path d='M7 8V3h10v5'/><rect x='3' y='8' width='18' height='9' rx='2'/><path d='M7 14h10v7H7z'/>",
+  camara: "<rect x='3' y='7' width='18' height='13' rx='2'/><path d='M8 7l2-3h4l2 3'/><circle cx='12' cy='13.5' r='3.5'/>",
+  parlante: "<rect x='6' y='2' width='12' height='20' rx='2'/><circle cx='12' cy='15' r='3.5'/><circle cx='12' cy='7' r='1.5'/>",
+  secador: "<circle cx='9' cy='9' r='6'/><path d='M15 6h6v6h-6M8 15l2 7h4l-2-7'/>",
+  bomba: "<path d='M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z'/>",
+  aspiradora: "<circle cx='8' cy='17' r='4'/><path d='M12 17h3l3-13h3M16 21h6'/>",
+  pc: "<rect x='2' y='4' width='13' height='11' rx='1.5'/><path d='M6 20h6M9 15v5'/><rect x='17' y='4' width='5' height='16' rx='1'/>",
+  consola: "<rect x='2' y='7' width='20' height='11' rx='5.5'/><path d='M7 10.5v4M5 12.5h4M16 11.5h.01M18 13.5h.01'/>",
+  mas: "<path d='M12 5v14M5 12h14'/>",
+  caja: "<rect x='3' y='3' width='18' height='18' rx='3'/><path d='M3 9h18'/>",
+  rayo: "<path d='M13 2 4 14h7l-1 8 9-12h-7z'/>",
+  basura: "<path d='M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3'/>"
+};
+iconos.check = "<path d='m5 12 5 5 9-10'/>";
+iconos.alerta = "<path d='M12 3 2 20h20zM12 10v4M12 17h.01'/>";
+
+let colores = {"Motor": "#5B6CB2", "Electrónico": "#2A9D8F", "Resistencia": "#D9734E"};
+let fondos = {"Motor": "#ECEEF7", "Electrónico": "#E3F3F1", "Resistencia": "#FAEAE3"};
+let colorEstado = {"verde": "#1F6F64", "ambar": "#B9791A", "rojo": "#C8553D", "gris": "#6B7780"};
+let textoEstado = {"verde": "Adecuado", "ambar": "Revisar", "rojo": "Riesgo", "gris": "Sin datos"};
+
+function svgIcono(nombre, tam, color) {
+  return "<svg width='" + tam + "' height='" + tam + "' viewBox='0 0 24 24' fill='none' stroke='" + color + "' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'>" + iconos[nombre] + "</svg>";
+}
+
+function escapar(t) {
+  return t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+function sinTildes(t) {
+  return t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+}
+
+function num(x, d) {
+  return Number(x).toFixed(d);
+}
+
+function irA(n) {
+  for (let i = 1; i <= 3; i++) {
+    document.getElementById("sec" + i).classList.remove("activa");
+    document.getElementById("tab" + i).classList.remove("activa");
+    document.getElementById("btab" + i).classList.remove("activa");
+  }
+  document.getElementById("sec" + n).classList.add("activa");
+  document.getElementById("tab" + n).classList.add("activa");
+  document.getElementById("btab" + n).classList.add("activa");
+  pintarPasos(n);
+  window.scrollTo(0, 0);
+}
+
+function pintarPasos(n) {
+  let caja = document.getElementById("pasos");
+  if (n == 3) {
+    caja.style.display = "none";
+    return;
+  }
+  caja.style.display = "flex";
+  let hayCirc = circuitos.length > 0;
+  let hayAparatos = false;
+  for (let i = 0; i < circuitos.length; i++) {
+    if (circuitos[i].aparatos.length > 0) {
+      hayAparatos = true;
+    }
+  }
+  let pasos = [
+    {t: "Circuitos", s: "Elige los de tu casa", hecho: hayCirc, activo: n == 1 && !hayCirc, ir: 1},
+    {t: "Aparatos", s: "Agrega lo que conectas", hecho: hayAparatos, activo: n == 1 && hayCirc, ir: 1},
+    {t: "Resultados", s: "Mira el resultado", hecho: false, activo: n == 2, ir: 2}
+  ];
+  let html = "";
+  for (let i = 0; i < pasos.length; i++) {
+    let p = pasos[i];
+    let clase = "paso-b";
+    if (p.activo) {
+      clase = clase + " activo";
+    } else if (p.hecho) {
+      clase = clase + " hecho";
+    }
+    let numero = p.hecho && !p.activo ? "✓" : (i + 1);
+    html = html + "<button class='" + clase + "' onclick='irA(" + p.ir + ")'><span class='n'>" + numero + "</span><span><b>" + p.t + "</b><span class='sub'>" + p.s + "</span></span></button>";
+  }
+  caja.innerHTML = html;
+}
+
+function mostrarAviso(texto, conDeshacer) {
+  let aviso = document.getElementById("aviso");
+  aviso.innerHTML = "<span>" + texto + "</span>" + (conDeshacer ? "<button class='deshacer' onclick='deshacer()'>Deshacer</button>" : "");
+  aviso.classList.toggle("con-boton", conDeshacer == true);
+  aviso.classList.add("ver");
+  clearTimeout(timerAviso);
+  timerAviso = setTimeout(function () {
+    aviso.classList.remove("ver");
+    aviso.classList.remove("con-boton");
+  }, conDeshacer ? 6000 : 1800);
+}
+
+function guardarDeshacer() {
+  copiaDeshacer = JSON.stringify({circuitos: circuitos, actual: actual});
+}
+
+function deshacer() {
+  if (!copiaDeshacer) {
+    return;
+  }
+  let d = JSON.parse(copiaDeshacer);
+  circuitos = d.circuitos;
+  actual = d.actual;
+  copiaDeshacer = null;
+  simOn = {};
+  actualizar();
+  mostrarAviso("Listo, se deshizo el cambio");
+}
+
+function desescapar(t) {
+  return t.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+}
+
+function limitar(caja, minimo, maximo) {
+  if (caja.value == "") {
+    return;
+  }
+  let valor = Number(caja.value);
+  if (valor > maximo) {
+    caja.value = maximo;
+  }
+  if (valor < minimo) {
+    caja.value = minimo;
+  }
+}
+
+function abrir(id) {
+  document.getElementById("capa").classList.add("abierta");
+  document.getElementById(id).classList.add("abierta");
+}
+
+function cerrarTodo() {
+  document.getElementById("capa").classList.remove("abierta");
+  document.getElementById("hoja").classList.remove("abierta");
+  document.getElementById("hojaCirc").classList.remove("abierta");
+  document.getElementById("hojaGuia").classList.remove("abierta");
+  editandoAp = -1;
+}
+
+function guardarDatos() {
+  try {
+    localStorage.setItem("ecowattInstalacion", JSON.stringify({circuitos: circuitos, actual: actual}));
+  } catch (e) {}
+}
+
+function cargarDatos() {
+  try {
+    let d = JSON.parse(localStorage.getItem("ecowattInstalacion"));
+    if (d && Array.isArray(d.circuitos)) {
+      circuitos = d.circuitos;
+      for (let i = 0; i < circuitos.length; i++) {
+        if (!circuitos[i].tipo) {
+          circuitos[i].tipo = "Otro";
+        }
+        if (!circuitos[i].distancia) {
+          circuitos[i].distancia = circuitos[i].largo < 10 ? "cerca" : (circuitos[i].largo <= 20 ? "medio" : "lejos");
+        }
+        if (nombreUsado(circuitos[i].nombre, i) && circuitos.slice(0, i).some(function (x) { return sinTildes(x.nombre) == sinTildes(circuitos[i].nombre); })) {
+          circuitos[i].nombre = nombreAuto(circuitos[i].nombre.replace(/ \d+$/, ""), i);
+        }
+      }
+      actual = d.actual;
+      if (actual >= circuitos.length) {
+        actual = circuitos.length - 1;
+      }
+    }
+  } catch (e) {}
+}
+
+function mostrarChips() {
+  let html = "";
+  for (let i = 0; i < zonas.length; i++) {
+    let clase = "chip";
+    if (zonas[i] == zonaActual) {
+      clase = "chip activa";
+    }
+    html = html + "<button class='" + clase + "' onclick=\"elegirZona('" + zonas[i] + "')\">" + zonas[i] + "</button>";
+  }
+  document.getElementById("chips").innerHTML = html;
+}
+
+function elegirZona(zona) {
+  zonaActual = zona;
+  mostrarChips();
+  mostrarCatalogo();
+}
+
+function mostrarCatalogo() {
+  let texto = sinTildes(document.getElementById("buscar").value.trim());
+  let html = "";
+  for (let i = 0; i < catalogo.length; i++) {
+    let c = catalogo[i];
+    let zonaOk = zonaActual == "Todos" || c.zona == zonaActual;
+    if (zonaOk && sinTildes(c.nombre).indexOf(texto) >= 0) {
+      html = html + "<div class='item' tabindex='0' role='button' onclick='abrirAparato(" + i + ")'>" + svgIcono(c.icono, 30, colores[c.tipo]) + "<div class='nom'>" + c.nombre + "</div><div class='tip'>" + c.w + " W</div></div>";
+    }
+  }
+  html = html + "<div class='item otro' tabindex='0' role='button' onclick='abrirAparato(-1)'>" + svgIcono("mas", 30, "currentColor") + "<div class='nom'>Otro aparato</div><div class='tip'>Escribe sus datos</div></div>";
+  document.getElementById("catalogo").innerHTML = html;
+  document.getElementById("catalogo").classList.toggle("apagado", circuitos.length == 0);
+}
+
+function prepararHoja(nombre, icono, tipo, w, cantidad, otro) {
+  document.getElementById("fIco").style.background = fondos[tipo];
+  document.getElementById("fIco").innerHTML = svgIcono(icono, 22, colores[tipo]);
+  document.getElementById("fTitulo").innerHTML = nombre;
+  document.getElementById("fW").value = w;
+  document.getElementById("fC").value = cantidad;
+  document.getElementById("cNomAp").style.display = otro ? "block" : "none";
+  document.getElementById("cTipoAp").style.display = otro ? "block" : "none";
+  document.getElementById("fNomAp").value = otro && nombre != "Otro aparato" ? desescapar(nombre) : "";
+  document.getElementById("fTipoAp").value = tipo;
+  let campos = ["cW", "cC", "cNomAp"];
+  for (let k = 0; k < campos.length; k++) {
+    document.getElementById(campos[k]).classList.remove("error");
+  }
+  document.getElementById("mW").innerHTML = "";
+  document.getElementById("mC").innerHTML = "";
+  document.getElementById("mNomAp").innerHTML = "";
+}
+
+function abrirAparato(i) {
+  if (actual < 0) {
+    mostrarAviso("Primero crea un circuito");
+    abrirCircuito(-1);
+    return;
+  }
+  elegido = i;
+  editandoAp = -1;
+  if (i >= 0) {
+    let c = catalogo[i];
+    prepararHoja(c.nombre, c.icono, c.tipo, c.w, 1, false);
+  } else {
+    prepararHoja("Otro aparato", "rayo", "Electrónico", "", 1, true);
+  }
+  document.getElementById("fSub").innerHTML = "Se agregará a: " + circuitos[actual].nombre;
+  document.getElementById("fBoton").innerHTML = "Agregar";
+  abrir("hoja");
+}
+
+function editarAparato(j) {
+  let a = circuitos[actual].aparatos[j];
+  prepararHoja(a.nombre, a.icono, a.tipo, a.w, a.cantidad, a.otro == true);
+  editandoAp = j;
+  document.getElementById("fSub").innerHTML = "Cambia la potencia o la cantidad · " + circuitos[actual].nombre;
+  document.getElementById("fBoton").innerHTML = "Guardar cambios";
+  abrir("hoja");
+}
+
+function guardarAparato() {
+  let w = document.getElementById("fW").value;
+  let c = document.getElementById("fC").value;
+  let otro = document.getElementById("cNomAp").style.display == "block";
+  let nombre = document.getElementById("fNomAp").value.trim();
+  let ok = true;
+  if (otro && nombre == "") {
+    document.getElementById("cNomAp").classList.add("error");
+    document.getElementById("mNomAp").innerHTML = "Escribe el nombre del aparato.";
+    ok = false;
+  }
+  if (w == "" || Number(w) <= 0) {
+    document.getElementById("cW").classList.add("error");
+    document.getElementById("mW").innerHTML = "Escribe la potencia en watts (mayor que 0).";
+    ok = false;
+  }
+  if (c == "" || Number(c) < 1 || !Number.isInteger(Number(c))) {
+    document.getElementById("cC").classList.add("error");
+    document.getElementById("mC").innerHTML = "Escribe un número entero, mínimo 1.";
+    ok = false;
+  }
+  if (!ok) {
+    return;
+  }
+  let tipo = document.getElementById("fTipoAp").value;
+  let texto = "";
+  if (editandoAp >= 0) {
+    let a = circuitos[actual].aparatos[editandoAp];
+    a.w = Number(w);
+    a.cantidad = Number(c);
+    if (a.otro) {
+      a.nombre = escapar(nombre);
+      a.tipo = tipo;
+    }
+    texto = "Cambios guardados en " + a.nombre;
+  } else if (elegido == -1) {
+    circuitos[actual].aparatos.push({nombre: escapar(nombre), icono: "rayo", tipo: tipo, w: Number(w), cantidad: Number(c), otro: true});
+    texto = escapar(nombre) + " agregado a " + circuitos[actual].nombre;
+  } else {
+    let k = catalogo[elegido];
+    circuitos[actual].aparatos.push({nombre: k.nombre, icono: k.icono, tipo: k.tipo, w: Number(w), cantidad: Number(c)});
+    texto = k.nombre + " agregado a " + circuitos[actual].nombre;
+  }
+  cerrarTodo();
+  actualizar();
+  mostrarAviso(texto);
+}
+
+function quitarAparato(j) {
+  guardarDeshacer();
+  let nombre = circuitos[actual].aparatos[j].nombre;
+  circuitos[actual].aparatos.splice(j, 1);
+  simOn = {};
+  actualizar();
+  mostrarAviso(nombre + " quitado", true);
+}
+
+function llenarSelects() {
+  let html = "<tr><th>Si tu cable dice...</th><th>Equivale a</th></tr>";
+  for (let i = 0; i < 4; i++) {
+    html = html + "<tr><td><b>" + awg[String(cables[i].s)] + "</b></td><td>" + cables[i].s + " mm² (soporta " + cables[i].cap + " A)</td></tr>";
+  }
+  document.getElementById("tablaAwg").innerHTML = html;
+}
+
+function buscarTipo(id) {
+  for (let i = 0; i < tiposCirc.length; i++) {
+    if (tiposCirc[i].id == id) {
+      return tiposCirc[i];
+    }
+  }
+  return tiposCirc[tiposCirc.length - 1];
+}
+
+function buscarDistancia(id) {
+  for (let i = 0; i < distancias.length; i++) {
+    if (distancias[i].id == id) {
+      return distancias[i];
+    }
+  }
+  return distancias[1];
+}
+
+function pintarFormulario() {
+  let html = "";
+  for (let i = 0; i < tiposCirc.length; i++) {
+    let tp = tiposCirc[i];
+    html = html + "<button class='tipo-b" + (form.tipo == tp.id ? " activa" : "") + "' onclick=\"elegirOpcion('tipo','" + tp.id + "')\">" + svgIcono(tp.icono, 26, "#1F6F64") + "<b>" + tp.id + "</b><span>" + tp.desc + "</span></button>";
+  }
+  document.getElementById("optTipo").innerHTML = html;
+  document.getElementById("cNom").style.display = form.tipo == "Otro" ? "block" : "none";
+  html = "";
+  for (let i = 0; i < distancias.length; i++) {
+    let d = distancias[i];
+    html = html + "<button class='opcion" + (form.distancia == d.id ? " activa" : "") + "' onclick=\"elegirOpcion('distancia','" + d.id + "')\">" + d.txt + "<span>" + d.sub + "</span></button>";
+  }
+  document.getElementById("optLargo").innerHTML = html;
+  document.getElementById("metrosCaja").style.display = form.distancia == "exacto" ? "block" : "none";
+  html = "<button class='opcion nose" + (form.llave == 0 && !form.llaveOtro ? " activa" : "") + "' onclick=\"elegirOpcion('llave',0)\">No sé</button>";
+  for (let i = 0; i < 6; i++) {
+    html = html + "<button class='opcion" + (form.llave == llaves[i] && !form.llaveOtro ? " activa" : "") + "' onclick=\"elegirOpcion('llave'," + llaves[i] + ")\">" + llaves[i] + " A<span>C" + llaves[i] + "</span></button>";
+  }
+  html = html + "<button class='opcion" + (form.llaveOtro ? " activa" : "") + "' onclick=\"elegirOpcion('llave','otro')\">Otro valor<span>escríbelo</span></button>";
+  document.getElementById("optLlave").innerHTML = html;
+  document.getElementById("llaveOtroCaja").style.display = form.llaveOtro ? "block" : "none";
+  html = "<button class='opcion nose" + (form.cable == 0 && !form.cableOtro ? " activa" : "") + "' onclick=\"elegirOpcion('cable',0)\">No sé</button>";
+  for (let i = 0; i < 4; i++) {
+    html = html + "<button class='opcion" + (form.cable == cables[i].s && !form.cableOtro ? " activa" : "") + "' onclick=\"elegirOpcion('cable'," + cables[i].s + ")\">" + cables[i].s + " mm²<span>" + awg[String(cables[i].s)] + "</span></button>";
+  }
+  html = html + "<button class='opcion" + (form.cableOtro ? " activa" : "") + "' onclick=\"elegirOpcion('cable','otro')\">Otro valor<span>escríbelo</span></button>";
+  document.getElementById("optCable").innerHTML = html;
+  document.getElementById("cableOtroCaja").style.display = form.cableOtro ? "block" : "none";
+}
+
+function elegirOpcion(campo, valor) {
+  if (valor == "otro") {
+    form[campo + "Otro"] = true;
+    pintarFormulario();
+    document.getElementById(campo == "llave" ? "fLlaveOtro" : "fCableOtro").focus();
+    return;
+  }
+  if (campo == "llave" || campo == "cable") {
+    form[campo + "Otro"] = false;
+  }
+  form[campo] = valor;
+  pintarFormulario();
+  if (campo == "distancia" && valor == "exacto") {
+    document.getElementById("fMetros").focus();
+  }
+}
+
+function abrirCircuito(i) {
+  editandoCirc = i;
+  document.getElementById("cNom").classList.remove("error");
+  document.getElementById("mNom").innerHTML = "";
+  document.getElementById("mLlaveOtro").innerHTML = "";
+  document.getElementById("mMetros").innerHTML = "";
+  document.getElementById("mCableOtro").innerHTML = "";
+  if (i == -1) {
+    document.getElementById("cTitulo").innerHTML = "Nuevo circuito";
+    form = {tipo: "Cocina", distancia: "medio", cable: 0, llave: 0, llaveOtro: false, cableOtro: false};
+    document.getElementById("fLlaveOtro").value = "";
+    document.getElementById("fMetros").value = "";
+    document.getElementById("fCableOtro").value = "";
+    document.getElementById("fCableCap").value = "";
+    document.getElementById("cNombre").value = "";
+    document.getElementById("cBorrar").style.display = "none";
+  } else {
+    let c = circuitos[i];
+    document.getElementById("cTitulo").innerHTML = "Editar circuito";
+    form = {tipo: c.tipo, distancia: c.distancia, cable: c.cable, llave: c.llave, llaveOtro: c.llave > 0 && llaves.slice(0, 6).indexOf(c.llave) < 0, cableOtro: c.cable > 0 && [1.5, 2.5, 4, 6].indexOf(c.cable) < 0};
+    document.getElementById("fLlaveOtro").value = form.llaveOtro ? c.llave : "";
+    document.getElementById("fMetros").value = c.distancia == "exacto" ? c.largo : "";
+    document.getElementById("fCableOtro").value = form.cableOtro ? c.cable : "";
+    document.getElementById("fCableCap").value = form.cableOtro && c.cableCap > 0 ? c.cableCap : "";
+    document.getElementById("cNombre").value = c.tipo == "Otro" ? c.nombre.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&") : "";
+    document.getElementById("cBorrar").style.display = "block";
+  }
+  pintarFormulario();
+  abrir("hojaCirc");
+}
+
+function nombreUsado(nombre, excepto) {
+  for (let i = 0; i < circuitos.length; i++) {
+    if (i != excepto && sinTildes(circuitos[i].nombre) == sinTildes(nombre)) {
+      return true;
+    }
+  }
+  return false;
+}
+
+function nombreAuto(tipo, excepto) {
+  let nombre = tipo;
+  let n = 1;
+  while (nombreUsado(nombre, excepto)) {
+    n = n + 1;
+    nombre = tipo + " " + n;
+  }
+  return nombre;
+}
+
+function crearRapido(k) {
+  let tp = tiposCirc[k];
+  if (tp.id == "Otro") {
+    abrirCircuito(-1);
+    elegirOpcion("tipo", "Otro");
+    return;
+  }
+  circuitos.push({tipo: tp.id, nombre: nombreAuto(tp.id, -1), distancia: "medio", largo: 15, cable: 0, llave: 0, aparatos: []});
+  actual = circuitos.length - 1;
+  zonaActual = tp.zona;
+  mostrarChips();
+  mostrarCatalogo();
+  actualizar();
+  mostrarAviso("Circuito " + tp.id + " creado. Ahora agrega sus aparatos.");
+}
+
+function guardarCircuito() {
+  let nombre = "";
+  if (form.tipo == "Otro") {
+    nombre = document.getElementById("cNombre").value.trim();
+    if (nombre == "") {
+      document.getElementById("cNom").classList.add("error");
+      document.getElementById("mNom").innerHTML = "Escribe un nombre para el circuito.";
+      return;
+    }
+    nombre = escapar(nombre);
+    if (nombreUsado(nombre, editandoCirc)) {
+      document.getElementById("cNom").classList.add("error");
+      document.getElementById("mNom").innerHTML = "Ya tienes un circuito con ese nombre. Escribe otro.";
+      return;
+    }
+  } else if (editandoCirc >= 0 && circuitos[editandoCirc].tipo == form.tipo) {
+    nombre = circuitos[editandoCirc].nombre;
+  } else {
+    nombre = nombreAuto(form.tipo, editandoCirc);
+  }
+  let llave = form.llave;
+  let cable = form.cable;
+  let cableCap = 0;
+  if (form.llaveOtro) {
+    llave = Number(document.getElementById("fLlaveOtro").value);
+    if (!(llave >= 1 && llave <= 125)) {
+      document.getElementById("mLlaveOtro").innerHTML = "Escribe el amperaje de la llave (de 1 a 125 A).";
+      return;
+    }
+  }
+  if (form.cableOtro) {
+    cable = Number(document.getElementById("fCableOtro").value);
+    if (!(cable >= 0.5 && cable <= 300)) {
+      document.getElementById("mCableOtro").innerHTML = "Escribe la sección del cable en mm² (de 0.5 a 300).";
+      return;
+    }
+    if (!buscarCable(cable)) {
+      cableCap = Number(document.getElementById("fCableCap").value) || 0;
+    }
+  }
+  let largo = buscarDistancia(form.distancia).m;
+  if (form.distancia == "exacto") {
+    largo = Number(document.getElementById("fMetros").value);
+    if (!(largo >= 1 && largo <= 200)) {
+      document.getElementById("mMetros").innerHTML = "Escribe los metros (de 1 a 200).";
+      return;
+    }
+  }
+  if (editandoCirc == -1) {
+    circuitos.push({tipo: form.tipo, nombre: nombre, distancia: form.distancia, largo: largo, cable: cable, cableCap: cableCap, llave: llave, aparatos: []});
+    actual = circuitos.length - 1;
+  } else {
+    let c = circuitos[editandoCirc];
+    c.tipo = form.tipo;
+    c.nombre = nombre;
+    c.distancia = form.distancia;
+    c.largo = largo;
+    c.cable = cable;
+    c.cableCap = cableCap;
+    c.llave = llave;
+  }
+  zonaActual = buscarTipo(form.tipo).zona;
+  mostrarChips();
+  mostrarCatalogo();
+  cerrarTodo();
+  actualizar();
+}
+
+function borrarCircuito() {
+  guardarDeshacer();
+  let nombre = circuitos[editandoCirc].nombre;
+  circuitos.splice(editandoCirc, 1);
+  actual = circuitos.length - 1;
+  simOn = {};
+  cerrarTodo();
+  actualizar();
+  mostrarAviso("Circuito " + nombre + " eliminado", true);
+}
+
+function elegirCircuito(i) {
+  actual = i;
+  zonaActual = buscarTipo(circuitos[i].tipo).zona;
+  mostrarChips();
+  mostrarCatalogo();
+  actualizar();
+}
+
+function limpiar() {
+  if (circuitos.length > 0 && !confirm("¿Borrar todos los circuitos?")) {
+    return;
+  }
+  guardarDeshacer();
+  circuitos = [];
+  actual = -1;
+  simOn = {};
+  actualizar();
+  mostrarAviso("Circuitos borrados", true);
+}
+
+function aparatoDe(nombre, cantidad) {
+  for (let i = 0; i < catalogo.length; i++) {
+    if (catalogo[i].nombre == nombre) {
+      let k = catalogo[i];
+      return {nombre: k.nombre, icono: k.icono, tipo: k.tipo, w: k.w, cantidad: cantidad};
+    }
+  }
+}
+
+function cargarEjemplo() {
+  if (circuitos.length > 0 && !confirm("El ejemplo reemplazará tus circuitos. ¿Continuar?")) {
+    return;
+  }
+  let habia = circuitos.length > 0;
+  guardarDeshacer();
+  simOn = {};
+  circuitos = [
+    {tipo: "Alumbrado", nombre: "Alumbrado", distancia: "medio", largo: 15, cable: 1.5, llave: 10, aparatos: [aparatoDe("Foco LED", 8), aparatoDe("Fluorescente", 2)]},
+    {tipo: "Tomacorrientes", nombre: "Tomacorrientes", distancia: "medio", largo: 15, cable: 0, llave: 0, aparatos: [aparatoDe("Televisor", 2), aparatoDe("PC de escritorio", 1), aparatoDe("Laptop", 1), aparatoDe("Router WiFi", 1), aparatoDe("Ventilador", 1)]},
+    {tipo: "Cocina", nombre: "Cocina", distancia: "medio", largo: 15, cable: 2.5, llave: 16, aparatos: [aparatoDe("Refrigeradora", 1), aparatoDe("Microondas", 1), aparatoDe("Hervidor", 1), aparatoDe("Licuadora", 1), aparatoDe("Arrocera", 1)]},
+    {tipo: "Baño", nombre: "Baño", distancia: "lejos", largo: 25, cable: 2.5, llave: 32, aparatos: [aparatoDe("Ducha eléctrica", 1)]}
+  ];
+  actual = 0;
+  zonaActual = "Iluminación";
+  mostrarChips();
+  mostrarCatalogo();
+  actualizar();
+  mostrarAviso("Ejemplo cargado", habia);
+}
+
+function buscarCable(s) {
+  for (let i = 0; i < cables.length; i++) {
+    if (cables[i].s == s) {
+      return cables[i];
+    }
+  }
+  return null;
+}
+
+function cableDe(c) {
+  if (!(c.cable > 0)) {
+    return null;
+  }
+  let k = buscarCable(c.cable);
+  if (k) {
+    return k;
+  }
+  return {s: c.cable, cap: c.cableCap > 0 ? c.cableCap : 0, otro: true};
+}
+
+function minimoDe(c) {
+  if (c.tipo == "Alumbrado") {
+    return {s: 1.5, llave: 10, txt: "alumbrado"};
+  }
+  return {s: 2.5, llave: 16, txt: "este tipo de circuito"};
+}
+
+function calcular(c) {
+  let r = {p: 0, motores: 0, partes: []};
+  for (let j = 0; j < c.aparatos.length; j++) {
+    let a = c.aparatos[j];
+    r.p = r.p + a.w * a.cantidad;
+    r.partes.push(a.w * a.cantidad);
+    if (a.tipo == "Motor") {
+      r.motores = r.motores + a.cantidad;
+    }
+  }
+  r.i = r.p / tension;
+  r.id = r.i * margen;
+  r.min = minimoDe(c);
+  r.alumbrado = c.tipo == "Alumbrado";
+  r.excede = false;
+  r.motivo = "";
+  r.llaveRec = null;
+  for (let k = 0; k < llaves.length; k++) {
+    if (llaves[k] >= r.id) {
+      r.llaveRec = llaves[k];
+      break;
+    }
+  }
+  if (r.llaveRec == null) {
+    r.excede = true;
+    r.motivo = "la corriente de diseño (" + num(r.id, 2) + " A) supera la llave más grande de la lista (" + llaves[llaves.length - 1] + " A)";
+  } else if (r.llaveRec < r.min.llave) {
+    r.llaveRec = r.min.llave;
+  }
+  r.cableRec = null;
+  r.subioPorCaida = false;
+  if (!r.excede) {
+    for (let k = 0; k < cables.length; k++) {
+      if (cables[k].cap >= r.llaveRec && cables[k].s >= r.min.s) {
+        r.cableRec = cables[k];
+        break;
+      }
+    }
+    if (r.cableRec == null) {
+      r.excede = true;
+      r.motivo = "ningún cable de la lista soporta una llave de " + r.llaveRec + " A";
+    }
+  }
+  if (!r.excede) {
+    let pos = cables.indexOf(r.cableRec);
+    while (caida(r.i, c.largo, r.cableRec.s).pct > caidaMax && pos < cables.length - 1) {
+      pos = pos + 1;
+      r.cableRec = cables[pos];
+      r.subioPorCaida = true;
+    }
+    r.caidaRec = caida(r.i, c.largo, r.cableRec.s);
+    if (r.caidaRec.pct > caidaMax) {
+      r.excede = true;
+      r.motivo = "ni con el cable más grueso de la lista (" + r.cableRec.s + " mm²) la caída de tensión baja del 4 %";
+    }
+  }
+  if (r.excede) {
+    r.llaveRec = null;
+    r.cableRec = null;
+    r.caidaRec = null;
+  }
+  r.cableAct = cableDe(c);
+  if (r.cableAct) {
+    r.caidaAct = caida(r.i, c.largo, r.cableAct.s);
+  }
+  let capAct = r.cableAct ? r.cableAct.cap : 0;
+  let hay = c.aparatos.length > 0;
+  r.alertas = [];
+  if (r.excede) {
+    r.alertas.push(["rojo", "Este circuito tiene demasiada carga: " + r.motivo + ". Divide los aparatos en dos o más circuitos o consulta a un electricista.", "excede"]);
+  }
+  if (hay && c.llave > 0 && r.i > c.llave) {
+    r.alertas.push(["rojo", "La llave saltará si usas todo a la vez: el circuito pide " + num(r.i, 2) + " A y la llave es de " + c.llave + " A.", "salta"]);
+  } else if (hay && c.llave > 0 && r.i > c.llave * 0.8) {
+    r.alertas.push(["ambar", "La llave trabaja cerca de su límite (" + num(r.i / c.llave * 100, 0) + " % de " + c.llave + " A). Puede saltar al arrancar un motor.", "limite"]);
+  }
+  if (r.cableAct && r.cableAct.s < r.min.s) {
+    r.alertas.push(["rojo", "El cable de " + r.cableAct.s + " mm² es más delgado que el mínimo de " + r.min.s + " mm² que usamos para " + r.min.txt + " (valor referencial). Solo el alumbrado puede ir con 1.5 mm².", "cableMin"]);
+  }
+  if (c.llave > 0 && c.llave < r.min.llave) {
+    r.alertas.push(["ambar", "La llave de " + c.llave + " A es menor que la mínima de " + r.min.llave + " A que usamos para " + r.min.txt + " (valor referencial): puede saltar seguido.", "llaveMin"]);
+  }
+  if (hay && capAct > 0 && r.i > capAct) {
+    r.alertas.push(["rojo", "El cable de " + r.cableAct.s + " mm² soporta " + capAct + " A y el circuito pide " + num(r.i, 2) + " A: el cable se sobrecalienta.", "sobrecarga"]);
+  }
+  if (capAct > 0 && c.llave > capAct) {
+    r.alertas.push(["rojo", "La llave de " + c.llave + " A es más grande de lo que soporta el cable (" + capAct + " A): el cable puede calentarse sin que la llave salte.", "llaveCable"]);
+  }
+  if (r.cableAct && r.cableAct.otro && capAct == 0) {
+    r.alertas.push(["ambar", "No sabemos cuánta corriente soporta un cable de " + r.cableAct.s + " mm². Escribe su capacidad (está en la ficha del fabricante) para revisarlo.", "capDesc"]);
+  }
+  if (hay && r.cableAct && r.caidaAct.pct > caidaMax) {
+    r.alertas.push(["ambar", "La caída de tensión es de " + num(r.caidaAct.pct, 2) + " %, mayor al 4 % recomendado. Los aparatos recibirán menos tensión.", "caida"]);
+  }
+  if (r.motores >= 2 && (r.llaveRec == null || r.llaveRec <= 16)) {
+    r.alertas.push(["ambar", "Hay " + r.motores + " aparatos con motor: al arrancar juntos piden un pico de corriente. Evita prenderlos al mismo tiempo.", "motores"]);
+  }
+  r.estado = "verde";
+  for (let k = 0; k < r.alertas.length; k++) {
+    if (r.alertas[k][0] == "rojo") {
+      r.estado = "rojo";
+    } else if (r.alertas[k][0] == "ambar" && r.estado != "rojo") {
+      r.estado = "ambar";
+    }
+  }
+  r.faltan = c.llave == 0 || !r.cableAct;
+  if (!hay) {
+    r.faltan = false;
+    if (r.estado == "verde") {
+      r.estado = "gris";
+    }
+    r.alertas.push(["gris", "Este circuito todavía no tiene aparatos. Agrégalos en el paso 2.", "vacio"]);
+    return r;
+  }
+  if (r.faltan && r.estado == "verde") {
+    r.estado = "gris";
+  }
+  if (r.alertas.length == 0 && !r.faltan) {
+    r.alertas.push(["verde", "La llave y el cable están bien elegidos para este circuito.", "ok"]);
+  }
+  return r;
+}
+
+function accion(c, r) {
+  let t = {};
+  for (let k = 0; k < r.alertas.length; k++) {
+    t[r.alertas[k][2]] = true;
+  }
+  let cap = r.cableAct ? r.cableAct.cap : 0;
+  if (t.excede) {
+    return "Divide este circuito en dos o más circuitos o consulta a un electricista.";
+  }
+  if (t.cableMin || t.sobrecarga) {
+    return "Cambia el cable a " + r.cableRec.s + " mm² y usa una llave de " + r.llaveRec + " A." + (t.sobrecarga ? " También puedes pasar aparatos a otro circuito." : "");
+  }
+  if (t.llaveCable) {
+    if (cap >= r.llaveRec) {
+      return "Cambia la llave por una de " + r.llaveRec + " A para que proteja a tu cable.";
+    }
+    return "Cambia la llave a " + r.llaveRec + " A y el cable a " + r.cableRec.s + " mm².";
+  }
+  if (t.salta) {
+    if (cap >= r.llaveRec) {
+      return "Cambia la llave a " + r.llaveRec + " A (tu cable lo permite) o pasa aparatos a otro circuito.";
+    }
+    if (!r.cableAct) {
+      return "Revisa tu cable: si es de " + r.cableRec.s + " mm² o más, cambia la llave a " + r.llaveRec + " A. Si no, pasa aparatos a otro circuito.";
+    }
+    return "Pasa aparatos a otro circuito o cambia el cable a " + r.cableRec.s + " mm² y la llave a " + r.llaveRec + " A.";
+  }
+  if (t.capDesc) {
+    return "Toca Editar y escribe cuánta corriente soporta tu cable.";
+  }
+  if (t.caida) {
+    return "Usa un cable más grueso (" + r.cableRec.s + " mm²) o un recorrido más corto.";
+  }
+  if (t.llaveMin) {
+    if (cap >= r.llaveRec) {
+      return "Puedes cambiar la llave a " + r.llaveRec + " A: tu cable lo permite.";
+    }
+    return "Revisa la llave: para este circuito se recomienda " + r.llaveRec + " A con cable de " + r.cableRec.s + " mm².";
+  }
+  if (t.vacio) {
+    return "Agrega los aparatos que conectas en este circuito.";
+  }
+  if (r.faltan) {
+    return "Revisa tu tablero: busca una llave C" + r.llaveRec + " y un cable de " + r.cableRec.s + " mm² o más.";
+  }
+  if (t.limite) {
+    return "Funciona, pero evita usar todos los aparatos a la vez.";
+  }
+  if (t.motores) {
+    return "Funciona, pero no prendas los motores al mismo tiempo.";
+  }
+  return "No necesitas cambiar nada en este circuito.";
+}
+
+function caida(i, largo, s) {
+  let rCable = rho * 2 * largo / s;
+  let du = i * rCable;
+  return {r: rCable, du: du, pct: du / tension * 100, perdida: i * i * rCable};
+}
+
+function mostrarCircuitos(res) {
+  let html = "";
+  for (let i = 0; i < circuitos.length; i++) {
+    let clase = "chip circ-chip " + res[i].estado;
+    if (i == actual) {
+      clase = clase + " activa";
+    }
+    html = html + "<button class='" + clase + "' onclick='elegirCircuito(" + i + ")'><i></i>" + circuitos[i].nombre + "</button>";
+  }
+  html = html + "<button class='chip' onclick='abrirCircuito(-1)'>+ Nuevo circuito</button>";
+  document.getElementById("chipsCirc").innerHTML = html;
+
+  let caja = document.getElementById("circuitoSel");
+  if (actual < 0) {
+    let html2 = "<p class='nota' style='margin:4px 0 12px'>Toca los circuitos que hay en tu casa. Puedes cambiarlos después.</p><div class='tipos-circ'>";
+    for (let k = 0; k < tiposCirc.length; k++) {
+      html2 = html2 + "<button class='tipo-b' onclick='crearRapido(" + k + ")'>" + svgIcono(tiposCirc[k].icono, 26, "#1F6F64") + "<b>" + tiposCirc[k].id + "</b><span>" + tiposCirc[k].desc + "</span></button>";
+    }
+    caja.innerHTML = html2 + "</div><p class='nota' style='text-align:center;margin:6px 0 0'>¿Primera vez? Toca <b>Ver ejemplo</b> para ver cómo funciona.</p>";
+    document.getElementById("chipsCirc").innerHTML = "";
+    document.getElementById("destino").innerHTML = "Primero crea un circuito en el paso 1. Luego se activará este catálogo.";
+    return;
+  }
+  let c = circuitos[actual];
+  let r = res[actual];
+  document.getElementById("destino").innerHTML = "Los aparatos se agregan a: <b>" + c.nombre + "</b>";
+  let cableTxt = c.cable > 0 ? c.cable + " mm²" : "no sé";
+  let llaveTxt = c.llave > 0 ? c.llave + " A" : "no sé";
+  let d = buscarDistancia(c.distancia);
+  let distTxt = c.distancia == "exacto" ? c.largo + " m" : d.txt + " (" + c.largo + " m)";
+  let h = "<div class='circ-cab'><div><h3 style='margin:0'>" + c.nombre + "</h3><div class='datos-circ'><span class='pill'>Distancia <b>" + distTxt + "</b></span><span class='pill'>Cable <b>" + cableTxt + "</b></span><span class='pill'>Llave <b>" + llaveTxt + "</b></span></div></div><button class='enlace' onclick='abrirCircuito(" + actual + ")'>Editar</button></div>";
+  if (c.aparatos.length == 0) {
+    h = h + "<div class='vacio'>" + svgIcono("caja", 42, "currentColor") + "<br>Agrega aparatos desde el catálogo.</div>";
+  }
+  for (let j = 0; j < c.aparatos.length; j++) {
+    let a = c.aparatos[j];
+    let ia = a.w * a.cantidad / tension;
+    h = h + "<div class='aparato' title='Toca para editar' onclick='editarAparato(" + j + ")'><div class='ico' style='background:" + fondos[a.tipo] + "'>" + svgIcono(a.icono, 22, colores[a.tipo]) + "</div><div class='info'><div class='nombre'>" + a.nombre + "</div><div class='datos'>" + a.cantidad + " × " + a.w + " W · " + a.tipo + " · <u>editar</u></div></div><div class='costo'>" + num(ia, 2) + " A<span>I = P / U</span></div><button class='quitar' title='Quitar' onclick='event.stopPropagation();quitarAparato(" + j + ")'>" + svgIcono("basura", 18, "currentColor") + "</button></div>";
+  }
+  h = h + "<div class='total-lista'><span>Potencia " + r.p + " W · I = " + r.p + " / 220</span><b>" + num(r.i, 2) + " A</b></div>";
+  h = h + "<button class='boton' style='width:100%;margin-top:12px' onclick='irA(2)'>Ver resultados</button>";
+  caja.innerHTML = h;
+}
+
+function operaciones(c, r) {
+  let suma = "";
+  for (let k = 0; k < r.partes.length; k++) {
+    suma = suma + r.partes[k];
+    if (k < r.partes.length - 1) {
+      suma = suma + " + ";
+    }
+  }
+  if (suma == "") {
+    suma = "0";
+  }
+  let h = "";
+  h = h + "<div class='paso'><b>1. Potencia total del circuito (P)</b><br><span class='f'>P = P1 + P2 + ... = " + suma + " = " + r.p + " W</span></div>";
+  h = h + "<div class='paso'><b>2. Corriente del circuito (I = P / U)</b><br><span class='f'>I = " + r.p + " W / 220 V = " + num(r.i, 2) + " A</span></div>";
+  h = h + "<div class='paso'><b>3. Corriente de diseño (margen de 25 %)</b><br><span class='f'>I diseño = 1.25 × " + num(r.i, 2) + " = " + num(r.id, 2) + " A</span></div>";
+  if (r.excede) {
+    h = h + "<div class='paso' style='margin:0'><b>4. Llave y cable</b><br>No se puede recomendar un valor: " + r.motivo + ". La solución es dividir la carga en dos o más circuitos o consultar a un electricista.</div>";
+    return h;
+  }
+  h = h + "<div class='paso'><b>4. Llave recomendada</b><br>La menor llave comercial que sea mayor o igual a " + num(r.id, 2) + " A, y como mínimo " + r.min.llave + " A para " + r.min.txt + " (referencial): <b>" + r.llaveRec + " A</b></div>";
+  h = h + "<div class='paso'><b>5. Cable recomendado (I llave ≤ I cable)</b><br>El cable debe soportar al menos " + r.llaveRec + " A y medir como mínimo " + r.min.s + " mm²: <b>" + r.cableRec.s + " mm²</b> (soporta " + r.cableRec.cap + " A)" + (r.subioPorCaida ? ". Se subió el grosor para que la caída de tensión no pase del 4 %." : ".") + "</div>";
+  h = h + "<div class='paso'><b>6. Resistencia del cable (R = ρ × 2L / S)</b><br><span class='f'>R = 0.0175 × 2 × " + c.largo + " / " + r.cableRec.s + " = " + num(r.caidaRec.r, 3) + " Ω</span></div>";
+  h = h + "<div class='paso'><b>7. Caída de tensión (ΔU = I × R)</b><br><span class='f'>ΔU = " + num(r.i, 2) + " × " + num(r.caidaRec.r, 3) + " = " + num(r.caidaRec.du, 2) + " V</span><br><span class='f'>ΔU% = " + num(r.caidaRec.du, 2) + " / 220 × 100 = " + num(r.caidaRec.pct, 2) + " % " + (r.caidaRec.pct <= caidaMax ? "≤ 4 % ✔" : "> 4 %") + "</span></div>";
+  h = h + "<div class='paso' style='margin:0'><b>8. Calor perdido en el cable (P = I² × R)</b><br><span class='f'>P = " + num(r.i, 2) + "² × " + num(r.caidaRec.r, 3) + " = " + num(r.caidaRec.perdida, 2) + " W</span></div>";
+  return h;
+}
+
+function verOps(i) {
+  let caja = document.getElementById("ops" + i);
+  caja.classList.toggle("ver");
+  document.getElementById("btnOps" + i).innerHTML = caja.classList.contains("ver") ? "Ocultar operaciones" : "Ver operaciones";
+}
+
+function mostrarResultados(res) {
+  let html = "";
+  for (let i = 0; i < circuitos.length; i++) {
+    let c = circuitos[i];
+    let r = res[i];
+    let llaveAct = c.llave > 0 ? c.llave + " A" : "No sé";
+    let cableAct = r.cableAct ? r.cableAct.s + " mm²" : "No sé";
+    let capAct = r.cableAct ? r.cableAct.cap : 0;
+    let okLlave = c.llave > 0 && r.i <= c.llave && c.llave >= r.min.llave && (capAct == 0 || c.llave <= capAct);
+    let okCable = r.cableAct && capAct > 0 && r.i <= capAct && r.cableAct.s >= r.min.s && r.caidaAct.pct <= caidaMax;
+    let llaveRecTxt = r.excede ? "<span class='mal'>Dividir carga</span>" : "<b>" + r.llaveRec + " A</b>";
+    let cableRecTxt = r.excede ? "<span class='mal'>Consultar</span>" : "<b>" + r.cableRec.s + " mm²</b>";
+    let caidaRecTxt = r.excede ? "-" : "<b>" + num(r.caidaRec.pct, 2) + " %</b>";
+    let h = "<div class='res " + r.estado + "' id='res" + i + "'>";
+    h = h + "<div class='res-cab'><h3>" + c.nombre + "</h3><span class='sello'>" + textoEstado[r.estado] + "</span></div>";
+    h = h + "<div class='accion'>" + svgIcono(r.estado == "verde" ? "check" : "alerta", 18, "currentColor") + "<span>Qué hacer: " + accion(c, r) + "</span></div>";
+    h = h + "<table class='tabla'><tr><th></th><th>Tu instalación</th><th>Recomendado</th></tr>";
+    h = h + "<tr><td>Corriente (I)</td><td colspan='2'><b>" + num(r.i, 2) + " A</b> con " + r.p + " W</td></tr>";
+    h = h + "<tr><td>Llave</td><td class='" + (c.llave > 0 ? (okLlave ? "ok" : "mal") : "") + "'>" + llaveAct + "</td><td>" + llaveRecTxt + "</td></tr>";
+    h = h + "<tr><td>Cable</td><td class='" + (r.cableAct ? (okCable ? "ok" : "mal") : "") + "'>" + cableAct + "</td><td>" + cableRecTxt + "</td></tr>";
+    h = h + "<tr><td>Caída de tensión</td><td>" + (r.cableAct ? num(r.caidaAct.pct, 2) + " %" : "-") + "</td><td>" + caidaRecTxt + "</td></tr></table>";
+    for (let k = 0; k < r.alertas.length; k++) {
+      h = h + "<div class='alerta " + r.alertas[k][0] + "'><span class='luz'></span><span>" + r.alertas[k][1] + "</span></div>";
+    }
+    if (humedos.indexOf(c.tipo) >= 0) {
+      h = h + "<div class='alerta azul'><span class='luz'></span><span><b>Zona con agua:</b> este circuito debe tener <b>interruptor diferencial</b> (30 mA) y tomacorrientes con <b>puesta a tierra</b>. La llave termomagnética protege el cable, pero no a las personas. <button class='ayuda-link' onclick='irA(3)'>Ver por qué</button></span></div>";
+    }
+    if (r.faltan && c.aparatos.length > 0 && !r.excede) {
+      h = h + "<div class='alerta gris'><span class='luz'></span><span><b>Esto es lo que deberías tener:</b> llave de " + r.llaveRec + " A y cable de " + r.cableRec.s + " mm² o más grueso.<ul class='revisar'>";
+      if (c.llave == 0) {
+        h = h + "<li>Busca en tu tablero la llave de este circuito: debería decir <b>C" + r.llaveRec + "</b>.</li>";
+      }
+      if (!r.cableAct) {
+        h = h + "<li>Revisa el forro del cable: debería decir <b>" + r.cableRec.s + " mm²</b> (" + awg[String(r.cableRec.s)] + ") o un número mayor.</li>";
+      }
+      h = h + "<li>Si encuentras los datos, toca <b>Editar</b> en el circuito y elígelos.</li></ul><button class='ayuda-link' onclick=\"abrir('hojaGuia')\">¿Cómo leo mi llave y mi cable?</button></span></div>";
+    }
+    h = h + "<button class='ops-btn' id='btnOps" + i + "' onclick='verOps(" + i + ")'>Ver operaciones</button>";
+    h = h + "<div class='ops' id='ops" + i + "'>" + operaciones(c, r) + "</div></div>";
+    html = html + h;
+  }
+  if (circuitos.length == 0) {
+    html = "<div class='tarjeta vacio' style='grid-column:1/-1'>Todavía no hay circuitos.<br><button class='boton' style='margin-top:14px' onclick='irA(1)'>Crear circuitos</button></div>";
+  }
+  document.getElementById("resultados").innerHTML = html;
+}
+
+function irACircuito(i) {
+  let tarjeta = document.getElementById("res" + i);
+  if (tarjeta) {
+    tarjeta.scrollIntoView({behavior: "smooth", block: "start"});
+    if (!document.getElementById("ops" + i).classList.contains("ver")) {
+      verOps(i);
+    }
+  }
+}
+
+function dibujarDiagrama(res, total, general) {
+  let caja = document.getElementById("diagrama");
+  let n = circuitos.length;
+  if (n == 0) {
+    caja.innerHTML = "<div class='vacio'>Aquí aparecerá el diagrama de tu tablero.</div>";
+    document.getElementById("kirchhoff").innerHTML = "Los circuitos de una casa salen del tablero en paralelo: cada uno recibe 220 V.";
+    return;
+  }
+  let paso = 150;
+  let inicioX = 300;
+  let fin = inicioX + (n - 1) * paso;
+  let ancho = Math.max(640, fin + 90);
+  let s = "<svg width='" + ancho + "' height='330' font-family='Plus Jakarta Sans, sans-serif'>";
+  s = s + "<rect x='14' y='118' width='96' height='92' rx='16' fill='#1E2A32'/>";
+  s = s + "<g transform='translate(50,130)'><path d='M13 2 4 14h7l-1 8 9-12h-7z' fill='none' stroke='#E3A33B' stroke-width='1.8' stroke-linejoin='round'/></g>";
+  s = s + "<text x='62' y='176' fill='#fff' font-size='12' text-anchor='middle'>Medidor</text>";
+  s = s + "<text x='62' y='196' fill='#fff' font-size='15' font-weight='700' text-anchor='middle'>220 V</text>";
+  s = s + "<path d='M62 118V60H130' fill='none' stroke='#C8553D' stroke-width='3' stroke-linecap='round'/>";
+  s = s + "<rect x='130' y='40' width='100' height='40' rx='10' fill='#1E2A32'/>";
+  s = s + "<text x='180' y='57' fill='#fff' font-size='10' text-anchor='middle'>Llave general</text>";
+  s = s + "<text x='180' y='72' fill='#E3A33B' font-size='12' font-weight='700' text-anchor='middle'>" + (general.excede ? "¿? A" : general.llave + " A") + "</text>";
+  s = s + "<path d='M230 60H" + fin + "' stroke='#C8553D' stroke-width='3' stroke-linecap='round'/>";
+  s = s + "<text x='238' y='34' fill='#C8553D' font-size='12' font-weight='700'>I total = " + num(total, 2) + " A</text>";
+  s = s + "<path d='M62 210V292H" + fin + "' fill='none' stroke='#5B6CB2' stroke-width='3' stroke-linecap='round'/>";
+  s = s + "<text x='76' y='314' fill='#6B7780' font-size='11'>Neutro: por aquí regresa la corriente</text>";
+  for (let i = 0; i < n; i++) {
+    let c = circuitos[i];
+    let r = res[i];
+    let x = inicioX + i * paso;
+    let col = colorEstado[r.estado];
+    let nombre = c.nombre.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+    if (nombre.length > 15) {
+      nombre = nombre.substring(0, 14) + "…";
+    }
+    nombre = escapar(nombre);
+    s = s + "<g style='cursor:pointer' onclick='irACircuito(" + i + ")'>";
+    s = s + "<circle cx='" + x + "' cy='60' r='4.5' fill='#C8553D'/>";
+    s = s + "<line x1='" + x + "' y1='60' x2='" + x + "' y2='96' stroke='#9AA3AA' stroke-width='2'/>";
+    s = s + "<rect x='" + (x - 34) + "' y='96' width='68' height='30' rx='8' fill='" + col + "'/>";
+    s = s + "<text x='" + x + "' y='116' fill='#fff' font-size='12' font-weight='700' text-anchor='middle'>" + (c.llave > 0 ? c.llave + " A" : "¿? A") + "</text>";
+    s = s + "<line x1='" + x + "' y1='126' x2='" + x + "' y2='160' stroke='#9AA3AA' stroke-width='2'/>";
+    s = s + "<text x='" + (x + 6) + "' y='148' fill='#6B7780' font-size='10'>" + (c.cable > 0 ? c.cable + " mm²" : "cable ¿?") + "</text>";
+    s = s + "<rect x='" + (x - 62) + "' y='160' width='124' height='76' rx='14' fill='#fff' stroke='" + col + "' stroke-width='1.8'/>";
+    s = s + "<text x='" + x + "' y='184' font-size='12' font-weight='700' text-anchor='middle' fill='#1E2A32'>" + nombre + "</text>";
+    s = s + "<text x='" + x + "' y='204' font-size='13' font-weight='700' text-anchor='middle' fill='" + col + "'>" + num(r.i, 2) + " A</text>";
+    s = s + "<text x='" + x + "' y='222' font-size='10' text-anchor='middle' fill='#6B7780'>" + r.p + " W · " + textoEstado[r.estado] + "</text>";
+    s = s + "<line x1='" + x + "' y1='236' x2='" + x + "' y2='292' stroke='#9AA3AA' stroke-width='2'/>";
+    s = s + "<circle cx='" + x + "' cy='292' r='4.5' fill='#5B6CB2'/>";
+    s = s + "</g>";
+  }
+  s = s + "</svg>";
+  caja.innerHTML = s;
+  let suma = "";
+  for (let i = 0; i < n; i++) {
+    suma = suma + num(res[i].i, 2);
+    if (i < n - 1) {
+      suma = suma + " + ";
+    }
+  }
+  document.getElementById("kirchhoff").innerHTML = "<b>Primera ley de Kirchhoff:</b> la corriente que pasa por la llave general es la suma de las corrientes de todos los circuitos.<br>I total = " + suma + " = <b>" + num(total, 2) + " A</b> → I diseño = 1.25 × " + num(total, 2) + " = " + num(total * margen, 2) + " A → " + (general.excede ? "<b>supera la llave más grande de la lista (" + llaves[llaves.length - 1] + " A)</b>: hay que repartir la carga o consultar a un electricista." : "llave general de <b>" + general.llave + " A</b> con cable de <b>" + general.cable + " mm²</b>.");
+}
+
+function barras(res, tipo) {
+  if (circuitos.length == 0) {
+    return "<div class='vacio'>Sin datos todavía.</div>";
+  }
+  let html = "";
+  for (let i = 0; i < circuitos.length; i++) {
+    let c = circuitos[i];
+    let r = res[i];
+    if (!r.cableAct) {
+      html = html + "<div class='uso'><div class='uso-cab'><b>" + c.nombre + "</b><span>Indica tu cable actual</span></div><div class='uso-fondo'></div></div>";
+      continue;
+    }
+    let valor = 0;
+    let tope = 0;
+    let texto = "";
+    if (tipo == "cable" && !(r.cableAct.cap > 0)) {
+      html = html + "<div class='uso'><div class='uso-cab'><b>" + c.nombre + "</b><span>Capacidad del cable desconocida</span></div><div class='uso-fondo'></div></div>";
+      continue;
+    }
+    if (tipo == "cable") {
+      valor = r.i / r.cableAct.cap * 100;
+      tope = 100;
+      texto = num(r.i, 2) + " A de " + r.cableAct.cap + " A · " + num(valor, 0) + " %";
+    } else {
+      valor = r.caidaAct.pct;
+      tope = caidaMax;
+      texto = num(r.caidaAct.du, 2) + " V · " + num(valor, 2) + " %";
+    }
+    let escala = tope * 1.5;
+    let ancho = Math.min(valor / escala * 100, 100);
+    let estado = "verde";
+    if (valor > tope * 0.8) {
+      estado = "ambar";
+    }
+    if (valor > tope) {
+      estado = "rojo";
+    }
+    html = html + "<div class='uso " + estado + "'><div class='uso-cab'><b>" + c.nombre + "</b><span>" + texto + "</span></div><div class='uso-fondo'><div class='uso-relleno' style='width:" + ancho + "%'></div><div class='limite' style='left:" + (tope / escala * 100) + "%'></div></div></div>";
+  }
+  return html;
+}
+
+function tablaCables() {
+  let html = "<tr><th>Sección (S)</th><th>Soporta aprox.</th><th>Llave máxima</th><th>Uso típico</th></tr>";
+  let usos = ["Alumbrado", "Tomacorrientes", "Cocina, terma, ducha", "Ducha potente, alimentador", "Alimentador general", "Alimentador general"];
+  for (let i = 0; i < cables.length; i++) {
+    let max = 0;
+    for (let k = 0; k < llaves.length; k++) {
+      if (llaves[k] <= cables[i].cap) {
+        max = llaves[k];
+      }
+    }
+    html = html + "<tr><td><b>" + cables[i].s + " mm²</b></td><td>" + cables[i].cap + " A</td><td>" + max + " A</td><td>" + usos[i] + "</td></tr>";
+  }
+  document.getElementById("tablaCables").innerHTML = html;
+}
+
+function calcGeneral(total) {
+  let general = {llave: null, cable: null, excede: false};
+  for (let k = 0; k < llaves.length; k++) {
+    if (llaves[k] >= total * margen) {
+      general.llave = llaves[k];
+      break;
+    }
+  }
+  if (general.llave != null) {
+    for (let k = 0; k < cables.length; k++) {
+      if (cables[k].cap >= general.llave) {
+        general.cable = cables[k].s;
+        break;
+      }
+    }
+  }
+  general.excede = general.llave == null || general.cable == null;
+  return general;
+}
+
+function simElegir(i) {
+  simCirc = i;
+  pintarSim();
+}
+
+function simCambiar(j, paso) {
+  let a = circuitos[simCirc].aparatos[j];
+  let clave = simCirc + "-" + j;
+  let v = simOn[clave] == undefined ? a.cantidad : simOn[clave];
+  v = Math.max(0, Math.min(a.cantidad, v + paso));
+  simOn[clave] = v;
+  pintarSim();
+}
+
+function simTodo(prender) {
+  let lista = circuitos[simCirc].aparatos;
+  for (let j = 0; j < lista.length; j++) {
+    simOn[simCirc + "-" + j] = prender ? lista[j].cantidad : 0;
+  }
+  pintarSim();
+}
+
+function pintarSim() {
+  let chips = document.getElementById("simChips");
+  let lista = document.getElementById("simLista");
+  let caja = document.getElementById("simRes");
+  if (circuitos.length == 0) {
+    chips.innerHTML = "";
+    lista.innerHTML = "<div class='vacio'>Crea circuitos para usar el simulador.</div>";
+    caja.innerHTML = "";
+    return;
+  }
+  if (simCirc >= circuitos.length) {
+    simCirc = 0;
+  }
+  let html = "";
+  for (let i = 0; i < circuitos.length; i++) {
+    html = html + "<button class='chip" + (i == simCirc ? " activa" : "") + "' onclick='simElegir(" + i + ")'>" + circuitos[i].nombre + "</button>";
+  }
+  chips.innerHTML = html;
+  let c = circuitos[simCirc];
+  let r = calcular(c);
+  if (c.aparatos.length == 0) {
+    lista.innerHTML = "<div class='vacio'>Este circuito no tiene aparatos.</div>";
+    caja.innerHTML = "";
+    return;
+  }
+  let p = 0;
+  let motorOn = false;
+  let partes = [];
+  html = "<div class='enlaces' style='margin-bottom:6px'><button class='enlace' onclick='simTodo(true)'>Todo encendido</button><button class='enlace gris' onclick='simTodo(false)'>Todo apagado</button></div>";
+  for (let j = 0; j < c.aparatos.length; j++) {
+    let a = c.aparatos[j];
+    let clave = simCirc + "-" + j;
+    let on = simOn[clave] == undefined ? a.cantidad : Math.min(simOn[clave], a.cantidad);
+    p = p + on * a.w;
+    if (on > 0) {
+      partes.push(on * a.w);
+      if (a.tipo == "Motor") {
+        motorOn = true;
+      }
+    }
+    html = html + "<div class='aparato" + (on == 0 ? " apagado" : "") + "' style='cursor:default'><div class='ico' style='background:" + fondos[a.tipo] + "'>" + svgIcono(a.icono, 22, colores[a.tipo]) + "</div><div class='info'><div class='nombre'>" + a.nombre + "</div><div class='datos'>" + a.w + " W cada uno</div></div><div class='sim-ctrl'><button onclick='simCambiar(" + j + ",-1)' aria-label='Apagar uno'>−</button><b>" + on + " de " + a.cantidad + "</b><button onclick='simCambiar(" + j + ",1)' aria-label='Encender uno'>+</button></div></div>";
+  }
+  lista.innerHTML = html;
+  let i = p / tension;
+  let ref = c.llave > 0 ? c.llave : r.llaveRec;
+  let refTxt = c.llave > 0 ? "tu llave de " + c.llave + " A" : (r.llaveRec ? "la llave recomendada de " + r.llaveRec + " A" : "");
+  let estado = "verde";
+  let msg = "";
+  let pct = 0;
+  if (ref) {
+    pct = i / ref * 100;
+    if (pct > 100) {
+      estado = "rojo";
+      msg = "¡La llave salta! Pides " + num(i, 2) + " A y " + refTxt + " no lo soporta.";
+    } else if (pct > 80) {
+      estado = "ambar";
+      msg = "Cumple, pero está cerca del límite: usas el " + num(pct, 0) + " % de " + refTxt + ".";
+    } else {
+      msg = "La llave soporta la carga: usas el " + num(pct, 0) + " % de " + refTxt + ".";
+    }
+  } else {
+    estado = "gris";
+    msg = "No hay una llave para comparar: este circuito tiene demasiada carga.";
+  }
+  let cap = r.cableAct ? r.cableAct.cap : 0;
+  if (cap > 0 && i > cap) {
+    estado = "rojo";
+    msg = msg + " Además, tu cable de " + r.cableAct.s + " mm² (" + cap + " A) se sobrecalienta.";
+  }
+  let h = "<div class='sim-res " + estado + "'><div class='nota' style='margin:0'>Corriente con lo que encendiste</div><div class='sim-grande'>" + num(i, 2) + " A</div>";
+  h = h + "<div class='formula' style='margin:6px 0 12px;background:#fff;font-size:13px'>P = " + (partes.length ? partes.join(" + ") : "0") + " = " + p + " W<br>I = P / U = " + p + " / 220 = " + num(i, 2) + " A</div>";
+  if (ref) {
+    let escala = 150;
+    h = h + "<div class='uso'><div class='uso-fondo'><div class='uso-relleno' style='width:" + Math.min(pct / escala * 100, 100) + "%'></div><div class='limite' style='left:" + (100 / escala * 100) + "%'></div></div></div>";
+  }
+  h = h + "<div class='alerta " + estado + "' style='margin-top:0'><span class='luz'></span><span>" + msg + "</span></div>";
+  if (motorOn) {
+    h = h + "<div class='alerta ambar'><span class='luz'></span><span>Al arrancar, un motor pide por un instante de 3 a 7 veces su corriente (referencial). Las llaves de casa toleran ese pico corto.</span></div>";
+  }
+  h = h + "<p class='nota' style='margin:10px 0 0'>La recomendación de llave y cable no cambia: siempre usa todo encendido (" + num(r.i, 2) + " A).</p></div>";
+  caja.innerHTML = h;
+}
+
+function generarInforme() {
+  if (circuitos.length == 0) {
+    mostrarAviso("Primero crea tus circuitos");
+    return;
+  }
+  let total = 0;
+  let potencia = 0;
+  let res = [];
+  for (let i = 0; i < circuitos.length; i++) {
+    let r = calcular(circuitos[i]);
+    res.push(r);
+    total = total + r.i;
+    potencia = potencia + r.p;
+  }
+  let g = calcGeneral(total);
+  let hoy = new Date();
+  let fecha = hoy.getDate() + "/" + (hoy.getMonth() + 1) + "/" + hoy.getFullYear();
+  let h = "<h1>Informe de instalación eléctrica · EcoWatt</h1><div>Fecha: " + fecha + " · Tensión: 220 V · Herramienta educativa del curso de Electricidad</div>";
+  h = h + "<h2>Resumen</h2><table><tr><th>Resultado general</th><td>" + document.getElementById("hVeredicto").innerText + " — " + document.getElementById("hDetalle").innerText + "</td></tr>";
+  h = h + "<tr><th>Potencia total (P)</th><td>" + potencia + " W</td></tr><tr><th>Corriente total (I)</th><td>" + num(total, 2) + " A (primera ley de Kirchhoff: suma de los circuitos)</td></tr>";
+  h = h + "<tr><th>Llave general sugerida*</th><td>" + (g.excede ? "Supera la lista: repartir la carga o consultar a un electricista" : g.llave + " A con cable alimentador de " + g.cable + " mm²") + "</td></tr></table>";
+  h = h + "<div style='font-size:11px'>* Calculada con todos los aparatos encendidos a la vez (I diseño = 1.25 × " + num(total, 2) + " = " + num(total * margen, 2) + " A). Puede quedar sobredimensionada: el valor real lo define un electricista con la máxima demanda.</div>";
+  for (let i = 0; i < circuitos.length; i++) {
+    let c = circuitos[i];
+    let r = res[i];
+    let col = colorEstado[r.estado];
+    h = h + "<div class='inf-circ'><h2>" + (i + 1) + ". " + c.nombre + " — " + textoEstado[r.estado] + "</h2>";
+    h = h + "<div class='inf-accion' style='background:" + col + "1A;color:" + col + "'>Qué hacer: " + accion(c, r) + "</div>";
+    h = h + "<table><tr><th></th><th>Tu instalación</th><th>Recomendado</th></tr>";
+    h = h + "<tr><td>Tipo y distancia</td><td colspan='2'>" + c.tipo + " · " + c.largo + " m del tablero</td></tr>";
+    h = h + "<tr><td>Corriente (I)</td><td colspan='2'>" + num(r.i, 2) + " A con " + r.p + " W</td></tr>";
+    h = h + "<tr><td>Llave</td><td>" + (c.llave > 0 ? c.llave + " A" : "No sé") + "</td><td>" + (r.excede ? "Dividir carga" : r.llaveRec + " A") + "</td></tr>";
+    h = h + "<tr><td>Cable</td><td>" + (r.cableAct ? r.cableAct.s + " mm²" : "No sé") + "</td><td>" + (r.excede ? "Consultar" : r.cableRec.s + " mm²") + "</td></tr>";
+    h = h + "<tr><td>Caída de tensión</td><td>" + (r.cableAct ? num(r.caidaAct.pct, 2) + " %" : "-") + "</td><td>" + (r.excede ? "-" : num(r.caidaRec.pct, 2) + " %") + "</td></tr></table>";
+    if (c.aparatos.length > 0) {
+      h = h + "<table><tr><th>Aparato</th><th>Cantidad × potencia</th><th>Corriente</th></tr>";
+      for (let j = 0; j < c.aparatos.length; j++) {
+        let a = c.aparatos[j];
+        h = h + "<tr><td>" + a.nombre + " (" + a.tipo + ")</td><td>" + a.cantidad + " × " + a.w + " W = " + a.cantidad * a.w + " W</td><td>" + num(a.cantidad * a.w / tension, 2) + " A</td></tr>";
+      }
+      h = h + "</table>";
+    }
+    h = h + "<ul>";
+    for (let k = 0; k < r.alertas.length; k++) {
+      h = h + "<li>" + r.alertas[k][1] + "</li>";
+    }
+    if (humedos.indexOf(c.tipo) >= 0) {
+      h = h + "<li>Zona con agua: debe tener interruptor diferencial (30 mA) y tomacorrientes con puesta a tierra.</li>";
+    }
+    h = h + "</ul><b>Operaciones</b>" + operaciones(c, r) + "</div>";
+  }
+  h = h + "<div class='pie'>Verificado con el CNE-Utilización, Regla 020-132: diferencial de no más de 30 mA y que no sustituye a la puesta a tierra. Son referenciales: la capacidad de los cables, los mínimos de 2.5 mm² y 16 A, el margen de 25 % y el arranque de motores. Cualquier cambio en una instalación real debe hacerlo un electricista calificado siguiendo el Código Nacional de Electricidad.</div>";
+  document.getElementById("informe").innerHTML = h;
+  window.print();
+}
+
+function actualizar() {
+  let res = [];
+  let total = 0;
+  let potencia = 0;
+  let rojos = 0;
+  let ambares = 0;
+  for (let i = 0; i < circuitos.length; i++) {
+    let r = calcular(circuitos[i]);
+    res.push(r);
+    total = total + r.i;
+    potencia = potencia + r.p;
+    if (r.estado == "rojo") {
+      rojos = rojos + 1;
+    }
+    if (r.estado == "ambar") {
+      ambares = ambares + 1;
+    }
+  }
+  let general = calcGeneral(total);
+  mostrarCatalogo();
+  mostrarCircuitos(res);
+  mostrarResultados(res);
+  dibujarDiagrama(res, total, general);
+  document.getElementById("usoCable").innerHTML = barras(res, "cable");
+  document.getElementById("usoCaida").innerHTML = barras(res, "caida");
+  let veredicto = "Tu instalación es adecuada";
+  let detalle = "Todos los circuitos tienen la llave y el cable adecuados.";
+  let estadoTxt = "Todo bien";
+  if (ambares > 0) {
+    veredicto = "Revisa algunos puntos";
+    detalle = ambares + (ambares == 1 ? " circuito necesita" : " circuitos necesitan") + " revisión.";
+    estadoTxt = ambares + " por revisar";
+  }
+  if (rojos > 0) {
+    veredicto = "Tu instalación necesita cambios";
+    detalle = rojos + (rojos == 1 ? " circuito tiene" : " circuitos tienen") + " riesgo de sobrecarga o calentamiento.";
+    estadoTxt = rojos + (rojos == 1 ? " circuito en riesgo" : " circuitos en riesgo");
+  }
+  let grises = 0;
+  for (let i = 0; i < res.length; i++) {
+    if (res[i].estado == "gris") {
+      grises = grises + 1;
+    }
+  }
+  if (rojos == 0 && ambares == 0 && grises > 0) {
+    veredicto = "Completa tus datos";
+    detalle = grises + (grises == 1 ? " circuito necesita" : " circuitos necesitan") + " más datos (aparatos, llave o cable). Te mostramos lo que deberías tener.";
+    estadoTxt = grises + " sin datos";
+  }
+  if (circuitos.length == 0) {
+    veredicto = "-";
+    detalle = "Crea tus circuitos para revisarlos.";
+    estadoTxt = "Sin circuitos";
+  }
+  document.getElementById("hVeredicto").innerHTML = veredicto;
+  document.getElementById("hDetalle").innerHTML = detalle;
+  document.getElementById("hP").innerHTML = potencia + " W";
+  document.getElementById("hI").innerHTML = num(total, 2) + " A";
+  document.getElementById("hLlave").innerHTML = circuitos.length ? (general.excede ? "Consultar electricista" : general.llave + " A") : "-";
+  document.getElementById("hCable").innerHTML = circuitos.length ? (general.excede ? "Dividir carga" : general.cable + " mm²") : "-";
+  document.getElementById("estadoArriba").innerHTML = "Estado: <b>" + estadoTxt + "</b>";
+  pintarPasos(document.getElementById("sec2").classList.contains("activa") ? 2 : (document.getElementById("sec3").classList.contains("activa") ? 3 : 1));
+  pintarSim();
+  guardarDatos();
+}
+
+llenarSelects();
+tablaCables();
+mostrarChips();
+mostrarCatalogo();
+cargarDatos();
+actualizar();
+document.addEventListener("keydown", function (e) {
+  if (e.key == "Escape") {
+    cerrarTodo();
+  }
+  if ((e.key == "Enter" || e.key == " ") && e.target.classList.contains("item")) {
+    e.preventDefault();
+    e.target.click();
+  }
+});
+</script>
+</body>
+</html>
